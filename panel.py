@@ -259,13 +259,14 @@ function havani_al() {
     .catch(() => { Q.havaT = Date.now() - 25 * 6e4; });   // alinmasa, 5 deqiqeden sonra yeniden
 }
 function qur() {   // sabit hisse bir defe cekilir
-  const W = Q.W = innerWidth, H = Q.H = innerHeight, R = Math.min(devicePixelRatio || 1, 2), mob = W < 900;
-  Q.R = R; Q.mob = mob;
+  const W = Q.W = innerWidth, H = Q.H = innerHeight, R = Math.min(devicePixelRatio || 1, 2), tel = W <= 640, yan = H <= 500 && W <= 1000 && W > H,
+    plan = !tel && !yan && W <= 1180, mob = tel;
+  Q.R = R; Q.mob = mob; Q.tel = tel; Q.yan = yan; Q.plan = plan;
   const h = Q.h = hal_(), P = Q.P = palitra(h.alt, h.bulud), qar = h.ad === 'qar';
   Q.k.width = W * R; Q.k.height = H * R;
   const f = Q.f = document.createElement('canvas'); f.width = W * R; f.height = H * R;
   const c = f.getContext('2d'); c.scale(R, R);
-  const r = tesadufi(77), su = Q.su = Math.round(H * (mob ? .88 : .83)), m = Q.m = Math.max(.62, Math.min(1.15, H / 900)) * (mob ? .72 : 1);
+  const r = tesadufi(77), su = Q.su = tel ? H - (Q.d.numune ? 150 : 108) : Math.round(H * (yan ? .9 : plan && H > W ? .87 : .83)), m = Q.m = yan ? .55 : Math.max(.62, Math.min(plan ? 1.3 : 1.15, H / 900)) * (mob ? .72 : 1);
   let g = c.createLinearGradient(0, 0, 0, su);
   g.addColorStop(0, P.g0); g.addColorStop(.42, P.g1); g.addColorStop(.7, P.g2); g.addColorStop(.88, P.g3); g.addColorStop(1, P.g4);
   c.fillStyle = g; c.fillRect(0, 0, W, H);
@@ -310,7 +311,8 @@ function qur() {   // sabit hisse bir defe cekilir
   const duman = al => { const d = c.createLinearGradient(0, su - 190 * m, 0, su); const q = xam(P.sis), k = h.ad === 'duman' ? 2.6 : 1; d.addColorStop(0, `rgba(${q},0)`); d.addColorStop(1, `rgba(${q},${Math.min(.92, al * k)})`); c.fillStyle = d; c.fillRect(0, su - 190 * m, W, 190 * m); };
   for (let x = -10; x < W;) { const w = (26 + r() * 40) * m; bina(x, w, (55 + r() * 85) * m, P.b1, .3, 2.6 * m); x += w + r() * 5; }
   duman(.32);
-  const yer = mob ? [.13, .5, .85] : [.51, .605, .7, .795, .885], boy = mob ? [120, 168, 104] : [150, 226, 160, 240, 172];
+  const yer = tel ? [.15, .5, .84] : plan ? (W > H ? [.53, .63, .73, .83, .93] : [.24, .385, .53, .71, .87]) : yan ? [.6, .7, .8, .9] : [.51, .605, .7, .795, .885],
+    boy = tel ? [62, 92, 54] : [150, 226, 160, 240, 172];
   Q.yer = yer.map((p, i) => ({x:W * p, h:boy[i] * m, w:(i % 2 ? 46 : 58) * m}));
   const ad = Q.d.sirketler.length;
   for (let x = -20; x < W;) { const w = (34 + r() * 46) * m; bina(x, w, (48 + r() * 92) * m, P.b2, .36, 3.6 * m); x += w + r() * 16; }
@@ -348,7 +350,7 @@ function korpu(c, s) {
   for (let i = 0; i <= 30; i++) { const p = i / 30, x = a + (b - a) * p, q = .5 + .5 * Math.sin(s * 1.4 - i * .5); c.fillStyle = `rgba(228,247,255,${.25 + .7 * q})`; c.beginPath(); c.arc(x, yx(p, k), 1.7, 0, 7); c.fill(); }
 }
 function ay(c, s) {
-  const {W, H, mob, m} = Q, is_ = Q.d.isde, x = W * (mob ? .83 : .75), y = H * (mob ? .36 : .27), r = (mob ? 34 : 68) * Math.max(.8, m) * (1 + Math.sin(s * (is_ ? 3 : 1)) * .015);
+  const {W, H, mob, m, plan, yan} = Q, is_ = Q.d.isde, x = W * (mob ? .83 : plan ? .8 : yan ? .68 : .75), y = H * (mob ? .34 : plan ? .2 : yan ? .17 : .27), r = (mob ? 28 : plan ? 52 : yan ? 26 : 68) * Math.max(.8, m) * (1 + Math.sin(s * (is_ ? 3 : 1)) * .015);
   Q.ayx = x; Q.ayy = y; Q.ayr = r;
   let g = c.createRadialGradient(x, y, r * .6, x, y, r * 4.2); g.addColorStop(0, is_ ? 'rgba(255,190,130,.42)' : `rgba(${xam(Q.P.k1)},.38)`); g.addColorStop(1, 'rgba(120,130,220,0)');
   c.fillStyle = g; c.fillRect(x - r * 5, y - r * 5, r * 10, r * 10);
@@ -362,7 +364,7 @@ function ay(c, s) {
 }
 function geri(c) {
   const {W, mob, ayx:x, ayy:y, ayr:r} = Q, is_ = Q.d.isde;
-  if (Q.d.geri) { const l = Q.d.geri; c.textAlign = 'center'; c.shadowColor = '#060a20'; c.shadowBlur = 12; const yy = y + r * (is_ ? 1.5 : 1.2) + 24;
+  if (Q.d.geri && !Q.tel && !Q.yan) { const l = Q.d.geri; c.textAlign = 'center'; c.shadowColor = '#060a20'; c.shadowBlur = 12; const yy = y + r * (is_ ? 1.5 : 1.2) + 24;
     c.font = `650 ${mob ? 14 : 20}px ${FI}`; c.fillStyle = '#fff'; const g = T(l.metn), xx = Math.min(x, W - 14 - Math.max(c.measureText(g).width, 150) / 2); c.fillText(g, xx, yy); c.font = `500 ${mob ? 12 : 14}px ${FI}`; c.fillStyle = '#ffe0a0'; c.fillText(l.ad, xx, yy + 20); c.shadowBlur = 0; }
 }
 const say01 = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
@@ -398,8 +400,8 @@ function sirketler(c, s) {
     let g = c.createRadialGradient(x, y, 0, x, y, 58 * m); g.addColorStop(0, `rgba(${reng},${cv ? .6 + .2 * Math.sin(s * 2.4) : .36})`); g.addColorStop(1, `rgba(${reng},0)`); c.fillStyle = g; c.fillRect(x - 60, y - 60, 120, 120);
     c.fillStyle = `rgb(${reng})`; c.fillRect(x - b.w / 2, y - 2, b.w, 2.5);
     c.textAlign = 'center'; c.shadowColor = '#060a20'; c.shadowBlur = 10; const tam = d.sirket ? d.ad : T(d.ad), ad = tam.length > 17 ? tam.slice(0, 16) + '…' : tam;
-    c.font = `650 ${mob ? 13 : 16}px ${FI}`; c.fillStyle = '#fff'; c.fillText(ad, x, ust - 5);
-    c.font = `500 ${mob ? 11 : 13}px ${FI}`; c.fillStyle = `rgb(${reng})`; c.fillText(T(d.hal), x, ust + 12); c.shadowBlur = 0;
+    if (!mob) { c.font = `650 16px ${FI}`; c.fillStyle = '#fff'; c.fillText(ad, x, ust - 5);
+    c.font = `500 13px ${FI}`; c.fillStyle = `rgb(${reng})`; c.fillText(T(d.hal), x, ust + 12); } c.shadowBlur = 0;
     if (Q.ust === i) { c.strokeStyle = `rgb(${reng})`; c.lineWidth = 2; c.strokeRect(x - b.w / 2 - 4, y - 4, b.w + 8, b.h + 4); } });
 }
 function cek(z) {
@@ -409,7 +411,7 @@ function cek(z) {
   const [qx, qy] = Q.qulle; if (s % 2.2 < 1.1) { const g = c.createRadialGradient(qx, qy, 0, qx, qy, 15); g.addColorStop(0, '#ff5b4d'); g.addColorStop(1, 'rgba(255,80,70,0)'); c.fillStyle = g; c.fillRect(qx - 15, qy - 15, 30, 30); }
   for (const [p, v] of Q.P.lampa > .2 ? Q.masin : []) { const x = (((p + s * v) % 1 + 1) % 1) * W; c.fillStyle = v > 0 ? '#ff6a55' : '#fff2cf'; c.fillRect(x, su - 4, 7 * m, 2); c.globalAlpha = .3; c.fillRect(x - (v > 0 ? 16 : -6) * m, su - 3.6, 16 * m, 1.3); c.globalAlpha = 1; }
   ekse(c, s); ay(c, s); hava(c, s); atas(c, z); geri(c); sirketler(c, s); korpu(c, s); yagis(c, s);
-  if (Q.h.yazi && W > 1180) { c.textAlign = 'right'; c.font = `500 14px ${FI}`; c.fillStyle = 'rgba(255,255,255,.88)'; c.fillText(`${T('Tbilisi')}, ${Q.h.yazi}, ${T(Q.h.ad)}`, W - 62, Q.d.numune ? 134 : 36); }
+  if (Q.h.yazi && W > 1180 && W < 1800) { c.textAlign = 'right'; c.font = `500 14px ${FI}`; c.fillStyle = 'rgba(255,255,255,.88)'; c.fillText(`${T('Tbilisi')}, ${Q.h.yazi}, ${T(Q.h.ad)}`, W - 62, Q.d.numune ? 134 : 36); }
 }
 function dovr(z) {
   if (!Q.k?.isConnected) { Q.gedir = false; return; }
@@ -432,13 +434,88 @@ export default function({data, parentElement, setTriggerValue}) {
     if (tz.length && document.querySelector('.seher_bas')?.checkVisibility?.() && !document.hidden) { Q.atasT = performance.now() + 900; localStorage.setItem('panel_sevinc', JSON.stringify([...kec, ...tz].slice(-300))); } } catch {}
   havani_al();
   const orten = () => { const e = document.querySelector('[data-testid="stMain"]'), ana = document.querySelector('.seher_bas'), gor = ana?.checkVisibility?.();
-    Q.solgun = gor ? Math.min(1, (e?.scrollTop || 0) / (innerHeight * .55)) : 1; const v = Q.k; if (v) v.style.opacity = gor ? 1 - Q.solgun * .86 : .14;
+    Q.solgun = gor ? Math.min(1, (e?.scrollTop || 0) / (innerHeight * .55)) : 1; if (e) e.style.setProperty('--ortuk', Math.min(1, (e.scrollTop || 0) / 60)); const v = Q.k; if (v) v.style.opacity = gor ? 1 - Q.solgun * .86 : .14;
     const x = Q.k?.parentElement?.querySelector('.binalar'); if (x) x.style.display = gor && Q.solgun < .2 ? '' : 'none'; };
   if (!Q.dinle) { Q.dinle = true; let g; addEventListener('resize', () => { clearTimeout(g); g = setTimeout(() => { if (Q.k?.isConnected) { qur(); Q.cekilib = false; } }, 150); });
     addEventListener('scroll', () => Q.orten(), {capture:true, passive:true}); setInterval(() => Q.orten(), 250);
     setInterval(() => { if (!Q.k?.isConnected) return; havani_al(); const h = hal_(); if (Math.abs(h.alt - Q.h.alt) > .7 || h.kod !== Q.h.kod || h.yazi !== Q.h.yazi) { qur(); Q.cekilib = false; } }, 4000); }
   Q.orten = orten; orten();
   if (!Q.gedir) { Q.gedir = true; requestAnimationFrame(dovr); }
+}
+"""
+
+# Her cihazin oz gorunusu: telefon, yan telefon, planset, noutbuk, boyuk ekran
+EKRAN_CSS = """
+.geri_cip { display:none; }
+
+/* TELEFON: yigcam basliq, uzen dok menyu, tam enli duymeler, yana surusen nailiyyetler */
+@media (max-width:640px) {
+  [data-testid="stMainBlockContainer"] { padding:3.1rem 14px 8rem !important; }
+  .bas { min-height:44px; } .bas .ad { font-size:1.25rem; }
+  .st-key-diller { margin-top:-3.7rem; position:relative; z-index:3; width:fit-content !important; align-self:flex-end; }
+  .demo { font-size:.76rem; padding:4px 10px; border-radius:999px; }
+  .seher_bas { padding-top:2vh; } .seher_bas h1 { font-size:clamp(2.6rem,13vw,3.6rem); max-width:78% !important; line-height:1.02; margin-bottom:6px; }
+  .seher_bas p,.seher_bas .say { font-size:1.02rem !important; }
+  .geri_cip { display:block; width:fit-content; padding:8px 14px; margin-top:4px !important; border-radius:14px; background:rgba(255,196,120,.14); border:1px solid rgba(255,196,120,.5); color:#ffe0a0 !important; }
+  .st-key-seher_alt { width:100% !important; padding:12px 14px; }
+  .st-key-seher_alt button { width:100%; }
+  [class*="st-key-lovhe_bugun"] { min-height:64svh !important; }
+  [class*="st-key-lovhe"]:not([class*="lovhe_bugun"]) { border-radius:22px !important; }
+  [class*="st-key-lovhe"] :is([data-testid="stButton"],[data-testid="stDownloadButton"]), [class*="st-key-lovhe"] :is([data-testid="stButton"],[data-testid="stDownloadButton"]) button { width:100% !important; }
+  [class*="st-key-lovhe"] button { min-height:46px; }
+  .nisanlar { display:flex !important; overflow-x:auto; scroll-snap-type:x mandatory; gap:14px; padding-bottom:6px; }
+  .nisanlar > * { flex:0 0 38%; scroll-snap-align:start; }
+  .stApp [data-testid="stTabs"] [role="tablist"]:not([class*="st-key-alt_"] *) { left:10px !important; right:10px !important; width:auto !important; bottom:calc(10px + env(safe-area-inset-bottom)) !important; border-radius:24px !important; padding:6px !important;
+    background:rgba(13,18,48,.93) !important; border:1px solid rgba(190,200,255,.22); box-shadow:0 14px 34px rgba(0,0,0,.55) !important; }
+  .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *) { border-radius:18px !important; min-height:52px; padding:6px 0 !important; }
+  .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *) p { font-size:.66rem !important; } .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *) p span { font-size:1.4rem !important; }
+  [class*="st-key-alt_"] [data-testid="stTabs"] [role="tablist"] { width:100%; }
+  [class*="st-key-alt_"] [data-testid="stTabs"] [role="tab"] { flex:1; justify-content:center; }
+}
+
+/* YAN TELEFON: menyu solda nazik zolaq, hundurluk qenaet edilir */
+@media (max-height:500px) and (max-width:1000px) and (orientation:landscape) {
+  [data-testid="stMainBlockContainer"] { padding:.6rem 16px 1.5rem 84px !important; }
+  .stApp [data-testid="stTabs"] [role="tablist"]:not([class*="st-key-alt_"] *) { position:fixed !important; left:6px !important; right:auto !important; top:6px !important; bottom:6px !important; translate:none !important; width:66px !important; z-index:999991 !important;
+    flex-direction:column !important; justify-content:space-between !important; border-radius:20px !important; padding:4px !important; overflow-y:auto; }
+  .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *) { flex:1 1 0 !important; min-width:0 !important; width:100% !important; padding:2px 0 !important; border-radius:14px !important; }
+  .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *) p { font-size:.6rem !important; } .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *) p span { font-size:1.2rem !important; }
+  .geri_cip { display:block; width:fit-content; color:#ffe0a0 !important; margin:0 !important; }
+  .seher_bas { padding-top:0; max-width:56% !important; } .seher_bas h1 { font-size:2.2rem !important; max-width:100% !important; margin:0; padding:0 0 4px; }
+  .seher_bas p,.seher_bas .say { font-size:.95rem !important; margin-bottom:3px !important; }
+  [class*="st-key-lovhe_bugun"] { min-height:86svh !important; }
+}
+
+/* PLANSET: solda ikonlu panel (rail), iki sutunlu agent xeritesi */
+@media (min-width:641px) and (max-width:1180px) and (min-height:501px) {
+  [data-testid="stMainBlockContainer"] { padding:2.6rem 28px 3rem 130px !important; max-width:none !important; }
+  .stApp [data-testid="stTabs"] [role="tablist"]:not([class*="st-key-alt_"] *) { position:fixed !important; left:14px !important; right:auto !important; bottom:auto !important; top:50% !important; translate:0 -50% !important; width:96px !important;
+    flex-direction:column !important; gap:6px !important; border-radius:28px !important; padding:10px 8px !important; z-index:999991;
+    background:rgba(13,18,48,.94) !important; border:1px solid rgba(190,200,255,.22); box-shadow:0 18px 44px rgba(0,0,0,.5) !important; overflow:visible; }
+  .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *) { flex:none !important; width:100% !important; min-width:0 !important; min-height:72px; padding:8px 0 !important; border-radius:20px !important; justify-content:center; }
+  .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *) p { font-size:.76rem !important; display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center; } .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *) p span { font-size:1.7rem !important; margin:0; }
+  .seher_bas { max-width:64% !important; } .seher_bas h1 { font-size:clamp(3.4rem,8vw,5rem) !important; max-width:100% !important; }
+  .xerite { display:grid !important; grid-template-columns:1fr 1fr !important; grid-template-areas:none !important; grid-template-rows:none !important; grid-auto-flow:row; gap:14px !important; }
+  .xerite .xett { display:none !important; } .xerite > * { grid-area:auto !important; min-width:0; }
+  .xerite .menbe { flex-direction:row; justify-content:space-between; align-items:center; } .xerite .menbe p b { display:inline; }
+  .nisanlar { grid-template-columns:repeat(4,1fr) !important; }
+  .reqemler,.reqemler.bes { grid-template-columns:repeat(4,1fr) !important; }
+}
+
+/* NOUTBUK: yuxarida uzen menyu, altindan kecen metn tutqunlasir */
+@media (min-width:1181px) {
+  .stApp [data-testid="stMain"]::before { content:""; position:fixed; left:0; right:0; top:0; height:112px; z-index:999; pointer-events:none;
+    background:linear-gradient(rgba(7,11,31,.98) 62%, rgba(7,11,31,0)); opacity:var(--ortuk,0); }
+}
+
+/* BOYUK EKRAN: solda adli yan menyu, daha iri yazi, genis mezmun */
+@media (min-width:1800px) and (min-height:800px) {
+  html { font-size:19px; }
+  [data-testid="stMainBlockContainer"] { max-width:1720px !important; padding:2.4rem 3rem 3rem 300px !important; }
+  .stApp [data-testid="stMain"]::before { display:none; }
+  .stApp [data-testid="stTabs"] [role="tablist"]:not([class*="st-key-alt_"] *) { position:fixed !important; left:28px !important; top:50% !important; translate:0 -50% !important; width:240px !important; flex-direction:column !important; gap:8px !important;
+    border-radius:26px !important; padding:14px !important; background:rgba(11,15,40,.92) !important; border:1px solid rgba(190,200,255,.2); }
+  .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *) { width:100% !important; justify-content:flex-start !important; padding:15px 20px !important; border-radius:16px !important; }
 }
 """
 
@@ -5276,8 +5353,9 @@ def bugun_karti(isci):
     if geri and dizayn(isci)[0] != DIZAYNLAR[0]:
         metn = f"<b>{geri['metn']}</b> ({escape(geri['ad'])}).<br>{metn}"
     if dizayn(isci)[0] == DIZAYNLAR[0]:
+        cip = f'<p class="geri_cip"><b>{geri["metn"]}</b> <span>{escape(geri["ad"])}</span></p>' if geri else ""
         with lovhe("bugun"):
-            st.markdown(f'<div class="seher_bas"><h1>{salam}</h1><p class="say">Bu gün <b>{geden}</b> CV göndərildi, hədəf {hedef}.</p><p>{metn}</p></div>',
+            st.markdown(f'<div class="seher_bas"><h1>{salam}</h1><p class="say">Bu gün <b>{geden}</b> CV göndərildi, hədəf {hedef}.</p><p>{metn}</p>{cip}</div>',
                         unsafe_allow_html=True)
             with st.container(key="seher_alt", horizontal=True, vertical_alignment="center"):
                 bugun_duymeleri(isci, yolda, st, st)
@@ -5395,7 +5473,7 @@ if not GORUNUS.exists():
 st.set_page_config(page_title="My agents" if DEMO else "Mənim agentlərim", layout="wide")
 gorunus, donme = dizayn(isci_al() if os.environ.get("ANTHROPIC_API_KEY") else None)
 fon, siqnallar = neyron_fon(donme)
-st.markdown(f"<style>{rengle(CSS, donme).replace('__FON__', fon)}{SEHER_CSS if gorunus == DIZAYNLAR[0] else ''}</style>", unsafe_allow_html=True)
+st.markdown(f"<style>{rengle(CSS, donme).replace('__FON__', fon)}{SEHER_CSS + EKRAN_CSS if gorunus == DIZAYNLAR[0] else ''}</style>", unsafe_allow_html=True)
 if gorunus == DIZAYNLAR[0] and os.environ.get("ANTHROPIC_API_KEY"):
     seher_sehnesi(isci_al())
 bas_sol, bas_sag = st.columns([3, 1.3], vertical_alignment="top")
@@ -5419,7 +5497,7 @@ if not os.environ.get("ANTHROPIC_API_KEY"):
 
 isci = isci_al()
 if DEMO:
-    st.markdown('<style>@media (max-width:900px) { .stApp [data-testid="stTabs"] [role="tablist"]:not([class*="st-key-alt_"] *) { bottom:58px; border-radius:16px; } }</style>',
+    st.markdown('<style>@media (max-width:900px) { .stApp [data-testid="stTabs"] [role="tablist"]:not([class*="st-key-alt_"] *) { bottom:58px !important; border-radius:24px; } }</style>',
                 unsafe_allow_html=True)
     st.markdown('<div class="demo">Bu, nümunə paneldir. Şirkətlər və məlumatlar uydurmadır.</div>', unsafe_allow_html=True)
 veziyyet_zolagi(isci, isci.versiya)
