@@ -350,7 +350,7 @@ function korpu(c, s) {
   for (let i = 0; i <= 30; i++) { const p = i / 30, x = a + (b - a) * p, q = .5 + .5 * Math.sin(s * 1.4 - i * .5); c.fillStyle = `rgba(228,247,255,${.25 + .7 * q})`; c.beginPath(); c.arc(x, yx(p, k), 1.7, 0, 7); c.fill(); }
 }
 function ay(c, s) {
-  const {W, H, mob, m, plan, yan} = Q, is_ = Q.d.isde, x = W * (mob ? .83 : plan ? .8 : yan ? .68 : .75), y = H * (mob ? .34 : plan ? .2 : yan ? .17 : .27), r = (mob ? 28 : plan ? 52 : yan ? 26 : 68) * Math.max(.8, m) * (1 + Math.sin(s * (is_ ? 3 : 1)) * .015);
+  const {W, H, mob, m, plan, yan} = Q, is_ = Q.d.isde, x = W * (mob ? .85 : plan ? .8 : yan ? .68 : .75), y = H * (mob ? .17 : plan ? .2 : yan ? .17 : .27), r = (mob ? 28 : plan ? 52 : yan ? 26 : 68) * Math.max(.8, m) * (1 + Math.sin(s * (is_ ? 3 : 1)) * .015);
   Q.ayx = x; Q.ayy = y; Q.ayr = r;
   let g = c.createRadialGradient(x, y, r * .6, x, y, r * 4.2); g.addColorStop(0, is_ ? 'rgba(255,190,130,.42)' : `rgba(${xam(Q.P.k1)},.38)`); g.addColorStop(1, 'rgba(120,130,220,0)');
   c.fillStyle = g; c.fillRect(x - r * 5, y - r * 5, r * 10, r * 10);
@@ -423,6 +423,8 @@ const sakit = matchMedia('(prefers-reduced-motion:reduce)');
 export default function({data, parentElement, setTriggerValue}) {
   const k = parentElement.querySelector('canvas'), imza = () => JSON.stringify([Q.d.sirketler, Q.d.sehne]), kohne = imza(), yeni = Q.k !== k, qutu = parentElement.querySelector('.binalar');
   Q.gonder = setTriggerValue;
+  if (!Q.kart) { Q.kart = true; const ac = e => { const t = e.target.closest?.('[data-sirket]'); if (!t || (e.type === 'keydown' && e.key !== 'Enter')) return; Q.gonder('sec', {id:t.dataset.sirket, t:Date.now()}); };
+    document.addEventListener('click', ac); document.addEventListener('keydown', ac); }
   Q.duyme = () => {   // binalar klaviatura ve siçanla acilir
     qutu.replaceChildren(...Q.d.sirketler.slice(0, Q.yer.length).map((d, i) => { const b = Q.yer[i], e = document.createElement('button'), en = Math.max(b.w + 24, 96), h = b.h + 62 * Q.m;
       e.type = 'button'; e.style.cssText = `left:${b.x - en / 2}px;top:${Q.su - h}px;width:${en}px;height:${h}px`; e.setAttribute('aria-label', `${d.ad}: ${T(d.hal)}`); e.title = T('Müraciətə bax');
@@ -447,6 +449,7 @@ export default function({data, parentElement, setTriggerValue}) {
 # Her cihazin oz gorunusu: telefon, yan telefon, planset, noutbuk, boyuk ekran
 EKRAN_CSS = """
 .geri_cip { display:none; }
+.tel_halqa,.tel_sirketler { display:none; }
 .burger { display:none !important; }
 @media (max-width:640px) { .burger { display:flex !important; } }
 
@@ -455,12 +458,26 @@ EKRAN_CSS = """
   [data-testid="stMainBlockContainer"] { padding:2.9rem 14px 5rem !important; }
   .bas { min-height:44px; } .bas .ad { font-size:1.25rem; }
   .demo { font-size:.76rem; padding:4px 10px; border-radius:999px; }
-  .seher_bas { padding-top:2vh; } .seher_bas h1 { font-size:clamp(2.6rem,13vw,3.6rem); max-width:78% !important; line-height:1.02; margin-bottom:6px; }
+  .seher_bas { padding-top:0; } .seher_bas h1 { font-size:clamp(1.9rem,8.6vw,2.6rem) !important; max-width:100% !important; line-height:1.1; margin:0; padding:2px 0 8px; }
+  .gun_bloku { display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:center; margin-bottom:4px; }
+  .gun_bloku .say { display:none; } .gun_bloku p { margin:0 !important; }
+  .tel_halqa { display:grid; place-items:center; width:92px; height:92px; border-radius:50%; background:conic-gradient(var(--siqnal) calc(var(--son)*1%), rgba(190,200,255,.18) 0); }
+  .tel_halqa > div { display:grid; place-content:center; text-align:center; width:76px; height:76px; border-radius:50%; background:#0d1230; line-height:1.1; }
+  .tel_halqa b { font-size:1.6rem; color:#fff; } .tel_halqa small { font-size:.95rem; color:var(--solgun); } .tel_halqa span { font-size:.62rem; color:var(--solgun); }
+  body:has([role="dialog"]) :is(.burger,.st-key-diller) { visibility:hidden; }
+  .tel_sirketler { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:2px 0 4px; }
+  .tk { flex:0 0 44%; scroll-snap-align:start; padding:11px 13px; border-radius:16px; background:rgba(13,18,48,.92); border:1px solid rgba(190,200,255,.2); cursor:pointer; }
+  .tk b { display:block; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .tk span { font-size:.82rem; color:#b9c0e8; }
+  .tk.musahibe,.tk.qebul { border-color:rgba(255,205,120,.6); } .tk.musahibe span,.tk.qebul span { color:#ffd682; } .tk.cavab span { color:#ffb07c; }
+  div:has(> [class*="st-key-qerar_"]) { position:sticky; bottom:58px; z-index:50; }
+  [class*="st-key-qerar_"] { background:rgba(9,13,36,.97); border:1px solid rgba(190,200,255,.22); border-radius:18px; padding:8px; box-shadow:0 10px 30px rgba(0,0,0,.5); }
+  [class*="st-key-qerar_"] [data-testid="stHorizontalBlock"] { flex-direction:row !important; flex-wrap:nowrap !important; gap:8px; }
+  [class*="st-key-qerar_"] [data-testid="stColumn"] { min-width:0 !important; width:auto !important; flex:1 1 0 !important; }
+  [class*="st-key-qerar_"] [data-testid="stColumn"]:first-child { flex:1.7 1 0 !important; }
   .seher_bas p,.seher_bas .say { font-size:1.02rem !important; }
   .geri_cip { display:block; width:fit-content; padding:8px 14px; margin-top:4px !important; border-radius:14px; background:rgba(255,196,120,.14); border:1px solid rgba(255,196,120,.5); color:#ffe0a0 !important; }
   .st-key-seher_alt { width:100% !important; padding:12px 14px; }
   .st-key-seher_alt button { width:100%; }
-  [class*="st-key-lovhe_bugun"] { min-height:64svh !important; }
   [class*="st-key-lovhe"]:not([class*="lovhe_bugun"]) { border-radius:22px !important; }
   [class*="st-key-lovhe"] :is([data-testid="stButton"],[data-testid="stDownloadButton"]), [class*="st-key-lovhe"] :is([data-testid="stButton"],[data-testid="stDownloadButton"]) button { width:100% !important; }
   [class*="st-key-lovhe"] button { min-height:46px; }
@@ -2475,14 +2492,16 @@ def tesdiq_karti(isci, i):
         bosluq = BOSLUQ_RE.search(yeni["metn"])
         if bosluq:
             st.warning(f"Məktubda sizin cavabınız lazımdır: {bosluq[0]}")
-        a, b, c, d = st.columns([2, 1, 1.3, 1.3], vertical_alignment="center")
-        if a.button("Təsdiqlə və göndər", key=f"ok_{k}", type="primary",
-                    disabled=bool(bosluq) or not EMAIL_RE.fullmatch(yeni["kime"])):
-            tesdiqle(isci, i, yeni)
-        if b.button("Rədd et", key=f"yox_{k}"):
-            i["status"] = "redd"
-            isci.saxla()
-            st.rerun()
+        with st.container(key=f"qerar_{k}"):   # telefonda asagida sabit qalir
+            a, b = st.columns([2, 1], vertical_alignment="center")
+            if a.button("Təsdiqlə və göndər", key=f"ok_{k}", type="primary",
+                        disabled=bool(bosluq) or not EMAIL_RE.fullmatch(yeni["kime"])):
+                tesdiqle(isci, i, yeni)
+            if b.button("Rədd et", key=f"yox_{k}"):
+                i["status"] = "redd"
+                isci.saxla()
+                st.rerun()
+        c, d = st.columns(2, vertical_alignment="center")
         if i["cv"]:
             c.download_button("CV-ni yüklə", cv_docx(yeni["cv"], isci.yaddas["cv_uslub"]), file_name="CV.docx", key=f"dl_{k}")
             if pdf_var():
@@ -4975,6 +4994,17 @@ export default function({data, parentElement, setTriggerValue}) {
       if (!e.target.closest?.('[role="tablist"]')) { e.preventDefault(); e.stopPropagation(); qoy(false); } }, true);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') qoy(false); });
     document.body.append(bg);
+    let x0, y0, t0 = 0;
+    document.addEventListener('touchstart', e => { t0 = 0; if (innerWidth > 640 || e.touches.length > 1 || document.body.classList.contains('menyu-aciq')) return;
+      // yana surusen ve ya yazi yazilan yerlerden baslayan hereket bolmeni deyismir
+      if (e.target.closest?.('[role="dialog"],[role="tablist"],[data-testid="stDataFrame"],[data-testid="stSlider"],input,textarea,pre,.tel_sirketler,.nisanlar')) return;
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, {passive:true});
+    document.addEventListener('touchend', e => { if (!t0 || Date.now() - t0 > 600) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) < 80 || Math.abs(dx) < 2 * Math.abs(dy) || x0 < 24 || x0 > innerWidth - 24) return;
+      const l = [...document.querySelectorAll('[data-testid="stTabs"] [role="tablist"]')].find(x => !x.closest('[class*="st-key-alt_"]'));
+      const t = l ? [...l.querySelectorAll('[role="tab"]')] : [], i = t.findIndex(x => x.getAttribute('aria-selected') === 'true'), n = t[i + (dx < 0 ? 1 : -1)];
+      if (n) { n.click(); document.querySelector('[data-testid="stMain"]')?.scrollTo({top:0}); } }, {passive:true});
   }
   const ac = qutu.querySelector('.ac'), menyu = qutu.querySelector('.menyu');
   if (!menyu.childElementCount) {
@@ -5351,6 +5381,17 @@ def nailiyyetler(isci):
             f'<b>{ad}</b><small>{"qazanılıb" if v >= h else f"{v}/{h}"}</small></div>' for ikon, ad, v, h in siyahi) + "</div>", unsafe_allow_html=True)
 
 
+def tel_sirketleri(isci):
+    """Telefonda binalarin ustunde ad yazilmir: sirketler yana surusen kartlardir, basanda muraciet acilir."""
+    merhele = {i["id"]: i.get("merhele", "gonderildi") for i in isci.novbe if i["status"] == "gonderildi"}
+    sira = ("qebul", "musahibe", "cavab", "gonderildi", "imtina")
+    hamisi = [g for g in isci.yaddas["gonderilen"] if not g.get("catmadi")][::-1]
+    hamisi.sort(key=lambda g: sira.index(merhele.get(g["id"], "gonderildi")))
+    kartlar = "".join(f'<div class="tk {merhele.get(g["id"], "gonderildi")}" role="button" tabindex="0" data-sirket="{escape(str(g["id"]))}">'
+                      f'<b>{escape(g["sirket"] or g["vezife"])}</b><span>{MERHELELER[merhele.get(g["id"], "gonderildi")]}</span></div>' for g in hamisi[:6])
+    return f'<div class="tel_sirketler">{kartlar}</div>' if kartlar else ""
+
+
 def bugun_karti(isci):
     """Bir baxisda: bu gun ne gedib, sonra ne olacaq, hefte nece kecib."""
     saat = time.localtime().tm_hour
@@ -5380,10 +5421,15 @@ def bugun_karti(isci):
     if dizayn(isci)[0] == DIZAYNLAR[0]:
         cip = f'<p class="geri_cip"><b>{geri["metn"]}</b> <span>{escape(geri["ad"])}</span></p>' if geri else ""
         with lovhe("bugun"):
-            st.markdown(f'<div class="seher_bas"><h1>{salam}</h1><p class="say">Bu gün <b>{geden}</b> CV göndərildi, hədəf {hedef}.</p><p>{metn}</p>{cip}</div>',
-                        unsafe_allow_html=True)
+            halqa = (f'<div class="tel_halqa" style="--son:{min(100, round(100 * geden / hedef))}"><div><b>{geden}<small>/{hedef}</small></b>'
+                     '<span>CV bu gün</span></div></div>')
+            st.markdown(f'<div class="seher_bas"><h1>{salam}</h1><div class="gun_bloku">{halqa}<p class="say">Bu gün <b>{geden}</b> CV göndərildi, hədəf {hedef}.</p>'
+                        f'<p>{metn}</p></div>{cip}</div>', unsafe_allow_html=True)
             with st.container(key="seher_alt", horizontal=True, vertical_alignment="center"):
                 bugun_duymeleri(isci, yolda, st, st)
+            kartlar = tel_sirketleri(isci)
+            if kartlar:
+                st.markdown(kartlar, unsafe_allow_html=True)
         return
     with lovhe("bugun"):
         st.markdown(f'<div class="bugun"><div class="halqa" style="--son:{min(100, round(100 * geden / hedef))}"><div><b>{geden}<small>/{hedef}</small></b>'
