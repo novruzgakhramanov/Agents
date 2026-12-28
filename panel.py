@@ -363,7 +363,7 @@ function ay(c, s) {
 function geri(c) {
   const {W, mob, ayx:x, ayy:y, ayr:r} = Q, is_ = Q.d.isde;
   if (Q.d.geri) { const l = Q.d.geri; c.textAlign = 'center'; c.shadowColor = '#060a20'; c.shadowBlur = 12; const yy = y + r * (is_ ? 1.5 : 1.2) + 24;
-    c.font = `650 ${mob ? 14 : 20}px ${FI}`; c.fillStyle = '#fff'; c.fillText(T(l.metn), mob ? Math.min(x, W - 92) : x, yy); c.font = `500 ${mob ? 12 : 14}px ${FI}`; c.fillStyle = '#ffe0a0'; c.fillText(l.ad, mob ? Math.min(x, W - 92) : x, yy + 20); c.shadowBlur = 0; }
+    c.font = `650 ${mob ? 14 : 20}px ${FI}`; c.fillStyle = '#fff'; const g = T(l.metn), xx = Math.min(x, W - 14 - Math.max(c.measureText(g).width, 150) / 2); c.fillText(g, xx, yy); c.font = `500 ${mob ? 12 : 14}px ${FI}`; c.fillStyle = '#ffe0a0'; c.fillText(l.ad, xx, yy + 20); c.shadowBlur = 0; }
 }
 const say01 = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
 function hava(c, s) {
@@ -4088,6 +4088,15 @@ def ayarlar_bolmesi(isci):
 # ---------- Dil: AZ, KA, EN, RU ----------
 # Interfeysin hazir tercumeleri; qalanini (elanlar, xulaseler) AI bir defe tercume edib yadda saxlayir
 HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
+    "hə": ("კი", "yes", "да"),
+    "yox": ("არა", "no", "нет"),
+    "Choose an option": ("აირჩიეთ", "Choose an option", "Выберите"),
+    "Choose options": ("აირჩიეთ", "Choose options", "Выберите"),
+    "No results": ("ვერ მოიძებნა", "No results", "Не найдено"),
+    "Press Enter to apply": ("დააჭირეთ Enter-ს", "Press Enter to apply", "Нажмите Enter"),
+    "Press Enter to submit form": ("დააჭირეთ Enter-ს", "Press Enter to submit form", "Нажмите Enter"),
+    "Press Ctrl+Enter to apply": ("დააჭირეთ Ctrl+Enter-ს", "Press Ctrl+Enter to apply", "Нажмите Ctrl+Enter"),
+    "Press Ctrl+Enter to submit form": ("დააჭირეთ Ctrl+Enter-ს", "Press Ctrl+Enter to submit form", "Нажмите Ctrl+Enter"),
     "Bu, nümunə paneldir.": ("ეს სანიმუშო პანელია.", "This is a demo panel.", "Это демо-панель."),
     "Şirkətlər və məlumatlar uydurmadır.": ("კომპანიები და მონაცემები გამოგონილია.", "The companies and data are fictional.", "Компании и данные вымышлены."),
     "Bu, nümunə paneldir: burada AI işləmir, heç nə göndərilmir və saxlanmır.": ("ეს სანიმუშო პანელია: აქ AI არ მუშაობს, არაფერი იგზავნება და ინახება.", "This is a demo panel: AI is off here and nothing is sent or saved.", "Это демо-панель: ИИ отключён, ничего не отправляется и не сохраняется."),
@@ -4771,10 +4780,15 @@ function tap(metn) {   // tercume, ve ya hazir deyilse null
   for (const [ayir, bitis] of [[/ · /, ' · '], [/(?<=[.!?])\s+(?=[\p{Lu}"(])/u, ' ']]) {   // hisse-hisse: ad · yer · muddet, ve ya cumleler
     const h = m.split(ayir); if (h.length > 1 && (bitis !== ' ' || h.some(x => (lugetde(x) ?? qelible(x)) !== null)))
       return kes + h.map(x => lazim(x) ? tap(x) ?? x : x).join(bitis) + son; }
+  const z = m.match(/^(\d\d\.\d\d \d\d:\d\d: )(.*?)( →)?$/su);   // tarix: metn →
+  if (z) return kes + z[1] + (tap(z[2]) ?? z[2]) + (z[3] ?? '') + son;
+  const v = m.split(', ');   // vezife, sirket: vezife ayrica tercume olunubsa, sirketin adi oldugu kimi qalir
+  if (v.length > 1 && v.length < 4 && m.length < 110) { const ilk = lugetde(v[0]); if (ilk !== null) return kes + [ilk, ...v.slice(1).map(x => lugetde(x) ?? x)].join(', ') + son; }
   const [a] = acar(m); if (!q.gozleyen.has(a)) q.gozleyen.set(a, {cehd:0, son:0});
   return null;
 }
-const azla = m => m.replace(/^(\s*)Upload(\s*)$/, '$1Fayl seç$2').replace(/^(\s*\d+)MB per file/, '$1 MB-a qədər');   // Streamlit-in oz yazilari
+const AZE = {'Choose an option':'Seçin', 'Choose options':'Seçin', 'No results':'Tapılmadı', 'Press Enter to apply':'Enter basın', 'Press Enter to submit form':'Enter basın', 'Press Ctrl+Enter to apply':'Ctrl+Enter basın', 'Press Ctrl+Enter to submit form':'Ctrl+Enter basın'};
+const azla = m => AZE[m.trim()] ?? m.replace(/^(\s*)Upload(\s*)$/, '$1Fayl seç$2').replace(/^(\s*\d+)MB per file/, '$1 MB-a qədər');   // Streamlit-in oz yazilari
 q.tap = tap;
 function isle(xerite, d, al, qoy) {
   const indi = al(); let k = xerite.get(d);
@@ -4782,16 +4796,24 @@ function isle(xerite, d, al, qoy) {
   const yeni = q.dil === 'az' ? azla(k.src) : tap(k.src) ?? k.src;
   if (indi !== yeni) qoy(yeni); k.out = yeni;
 }
+function bir_dugun(d) {
+  const e = d.parentElement;
+  if (e && !e.closest(KENAR)) isle(q.dugun, d, () => d.nodeValue, v => { d.nodeValue = v; });
+}
+function derhal(qeydler) {   // yeni gelen yazi ekrana cixmamis deyisir ki, evvelki dil gorunmesin
+  if (q.dil === 'az') return;
+  for (const m of qeydler) {
+    if (m.type === 'characterData') bir_dugun(m.target);
+    for (const a of m.addedNodes) if (a.nodeType === 3) bir_dugun(a);
+      else if (a.nodeType === 1) { const w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT); for (let d; d = w.nextNode();) bir_dugun(d); }
+  }
+}
 function gez() {
   q.gozleyen.forEach((g, a) => { g.var_ = false; });
   for (const [d] of q.dugun) if (!d.isConnected) q.dugun.delete(d);
   for (const [d] of q.atr) if (!d.isConnected) q.atr.delete(d);
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let d; d = w.nextNode();) {
-    const e = d.parentElement;
-    if (!e || e.closest(KENAR) || (q.dil !== 'az' && !(e.checkVisibility?.() ?? true))) continue;
-    isle(q.dugun, d, () => d.nodeValue, v => { d.nodeValue = v; });
-  }
+  for (let d; d = w.nextNode();) bir_dugun(d);
   document.querySelectorAll('[data-testid="stMain"] [placeholder]').forEach(e =>
     isle(q.atr, e, () => e.placeholder, v => { e.placeholder = v; }));
 }
@@ -4827,6 +4849,7 @@ export default function({data, parentElement, setTriggerValue}) {
     ac.setAttribute('aria-label', 'Dil / Language: ' + ADLAR[q.dil]);
     menyu.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b.dataset.d === q.dil));
   };
+  if (data?.hamisi && !q.hamisi) { q.hamisi = true; for (const d in data.hamisi) q.luget[d] = {...data.hamisi[d], ...q.luget[d]}; }
   if (data?.dil) { Object.assign(q.luget[data.dil] ??= {}, data.luget); for (const a in data.luget) q.gozleyen.delete(a); }
   // Hazir olmayanlari serverden isteyir; cavab gelene qeder araliqla tekrar sorusur
   function sorus() {
@@ -4841,7 +4864,7 @@ export default function({data, parentElement, setTriggerValue}) {
   nisan(); gez();
   let cedvel = 0;
   const tez = () => { cedvel ||= setTimeout(() => { cedvel = 0; gez(); }, 60); };
-  const m = new MutationObserver(tez);
+  const m = new MutationObserver(x => { derhal(x); tez(); });
   m.observe(document.body, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['open', 'aria-selected', 'placeholder']});
   const saat = setInterval(sorus, 700);
   return () => { m.disconnect(); clearInterval(saat); clearTimeout(cedvel); };
@@ -4920,13 +4943,10 @@ def dil_duymeleri():
         "dil_duymeleri", html=DIL_HTML, css=rengle(DIL_CSS, dizayn(isci_al() if os.environ.get("ANTHROPIC_API_KEY") else None)[1]),
         js=DIL_JS.replace("__HAZIR__", json.dumps(HAZIR_TERCUME, ensure_ascii=False)).replace(
             "__QELIB__", json.dumps(QELIBLER, ensure_ascii=False)))
-    istek = komponent(key="diller", data=s or None, on_istek_change=lambda: None).istek
+    istek = komponent(key="diller", data=s or {"hamisi": tercumeci_al().yaddas}, on_istek_change=lambda: None).istek
     if istek and istek["id"] != s.get("id") and istek["dil"] in TERCUME_DILLERI:
         metnler = [str(m) for m in istek["metnler"][:120] if len(str(m)) <= 6000]
         luget = tercumeci_al().al(istek["dil"], metnler)
-        if s.get("dolu") != istek["dil"]:   # dil acilanda evvel tercume olunanlarin hamisi birden gelir
-            s["dolu"] = istek["dil"]
-            luget = dict(tercumeci_al().yaddas.get(istek["dil"], {}))
         s.update(id=istek["id"], dil=istek["dil"], luget=luget)
         if luget:
             st.rerun(scope="fragment")
@@ -5349,6 +5369,8 @@ if not os.environ.get("ANTHROPIC_API_KEY"):
 
 isci = isci_al()
 if DEMO:
+    st.markdown('<style>@media (max-width:900px) { .stApp [data-testid="stTabs"] [role="tablist"]:not([class*="st-key-alt_"] *) { bottom:58px; border-radius:16px; } }</style>',
+                unsafe_allow_html=True)
     st.markdown('<div class="demo">Bu, nümunə paneldir. Şirkətlər və məlumatlar uydurmadır.</div>', unsafe_allow_html=True)
 veziyyet_zolagi(isci, isci.versiya)
 gozleyen_say = len(isci.sizi_gozleyen())
