@@ -266,7 +266,7 @@ function qur() {   // sabit hisse bir defe cekilir
   Q.k.width = W * R; Q.k.height = H * R;
   const f = Q.f = document.createElement('canvas'); f.width = W * R; f.height = H * R;
   const c = f.getContext('2d'); c.scale(R, R);
-  const r = tesadufi(77), su = Q.su = tel ? H - (Q.d.numune ? 150 : 108) : Math.round(H * (yan ? .9 : plan && H > W ? .87 : .83)), m = Q.m = yan ? .55 : Math.max(.62, Math.min(plan ? 1.3 : 1.15, H / 900)) * (mob ? .72 : 1);
+  const r = tesadufi(77), su = Q.su = tel ? H - (Q.d.numune ? 74 : 40) : Math.round(H * (yan ? .9 : plan && H > W ? .87 : .83)), m = Q.m = yan ? .55 : Math.max(.62, Math.min(plan ? 1.3 : 1.15, H / 900)) * (mob ? .72 : 1);
   let g = c.createLinearGradient(0, 0, 0, su);
   g.addColorStop(0, P.g0); g.addColorStop(.42, P.g1); g.addColorStop(.7, P.g2); g.addColorStop(.88, P.g3); g.addColorStop(1, P.g4);
   c.fillStyle = g; c.fillRect(0, 0, W, H);
@@ -447,12 +447,13 @@ export default function({data, parentElement, setTriggerValue}) {
 # Her cihazin oz gorunusu: telefon, yan telefon, planset, noutbuk, boyuk ekran
 EKRAN_CSS = """
 .geri_cip { display:none; }
+.burger { display:none !important; }
+@media (max-width:640px) { .burger { display:flex !important; } }
 
-/* TELEFON: yigcam basliq, uzen dok menyu, tam enli duymeler, yana surusen nailiyyetler */
+/* TELEFON: yigcam basliq, burger menyu, tam enli duymeler, yana surusen nailiyyetler */
 @media (max-width:640px) {
-  [data-testid="stMainBlockContainer"] { padding:3.1rem 14px 8rem !important; }
+  [data-testid="stMainBlockContainer"] { padding:2.9rem 14px 5rem !important; }
   .bas { min-height:44px; } .bas .ad { font-size:1.25rem; }
-  .st-key-diller { margin-top:-3.7rem; position:relative; z-index:3; width:fit-content !important; align-self:flex-end; }
   .demo { font-size:.76rem; padding:4px 10px; border-radius:999px; }
   .seher_bas { padding-top:2vh; } .seher_bas h1 { font-size:clamp(2.6rem,13vw,3.6rem); max-width:78% !important; line-height:1.02; margin-bottom:6px; }
   .seher_bas p,.seher_bas .say { font-size:1.02rem !important; }
@@ -465,10 +466,21 @@ EKRAN_CSS = """
   [class*="st-key-lovhe"] button { min-height:46px; }
   .nisanlar { display:flex !important; overflow-x:auto; scroll-snap-type:x mandatory; gap:14px; padding-bottom:6px; }
   .nisanlar > * { flex:0 0 38%; scroll-snap-align:start; }
-  .stApp [data-testid="stTabs"] [role="tablist"]:not([class*="st-key-alt_"] *) { left:10px !important; right:10px !important; width:auto !important; bottom:calc(10px + env(safe-area-inset-bottom)) !important; border-radius:24px !important; padding:6px !important;
-    background:rgba(13,18,48,.93) !important; border:1px solid rgba(190,200,255,.22); box-shadow:0 14px 34px rgba(0,0,0,.55) !important; }
-  .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *) { border-radius:18px !important; min-height:52px; padding:6px 0 !important; }
-  .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *) p { font-size:.66rem !important; } .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *) p span { font-size:1.4rem !important; }
+  .stApp [data-testid="stTabs"] [role="tablist"]:not([class*="st-key-alt_"] *) { position:fixed !important; top:0 !important; bottom:0 !important; left:0 !important; right:auto !important; width:min(76vw,290px) !important; max-width:none !important; height:100dvh !important;
+    translate:-110% 0 !important; visibility:hidden; transition:translate .22s ease, visibility .22s; z-index:999995 !important; flex-direction:column !important; justify-content:flex-start !important; gap:6px !important;
+    border-radius:0 24px 24px 0 !important; padding:76px 12px 20px !important; background:#0d1230 !important; border:0 !important; border-right:1px solid rgba(190,200,255,.22) !important; overflow-y:auto; }
+  body.menyu-aciq .stApp [data-testid="stTabs"] [role="tablist"]:not([class*="st-key-alt_"] *) { translate:0 0 !important; visibility:visible; box-shadow:0 0 0 100vmax rgba(2,4,14,.66) !important; }
+  .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *) { flex:none !important; width:100% !important; min-width:0 !important; min-height:54px; justify-content:flex-start !important; padding:0 18px !important; border-radius:16px !important; }
+  .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *) p { font-size:1.08rem !important; display:flex !important; flex-direction:row !important; align-items:center; gap:14px; } .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *) p span { font-size:1.45rem !important; margin:0 !important; }
+  .stApp [data-testid="stTabs"] [role="tab"]:not([class*="st-key-alt_"] *)::after { position:static !important; margin-left:auto !important; }
+  .burger { display:flex !important; position:fixed; top:8px; left:12px; z-index:999996; width:46px; height:44px; align-items:center; justify-content:center; padding:0;
+    border-radius:13px; border:1px solid rgba(190,200,255,.28); background:#0d1230; color:#eef0ff; cursor:pointer; }
+  .st-key-diller { position:fixed !important; top:8px; left:68px; width:auto !important; margin:0 !important; z-index:999994; }
+  .st-key-diller .ac { height:44px; padding:0 12px !important; }
+  .stApp [data-testid="stMain"]::before { content:""; position:fixed; left:0; right:0; top:0; height:72px; z-index:999; pointer-events:none;
+    background:linear-gradient(#070b1f 76%, rgba(7,11,31,0)); }
+  [class*="st-key-lovhe"] [data-testid="stElementContainer"]:has(> :is([data-testid="stButton"],[data-testid="stDownloadButton"])) { width:100% !important; }
+  [data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] * { white-space:normal !important; text-overflow:clip !important; }
   [class*="st-key-alt_"] [data-testid="stTabs"] [role="tablist"] { width:100%; }
   [class*="st-key-alt_"] [data-testid="stTabs"] [role="tab"] { flex:1; justify-content:center; }
 }
@@ -4951,6 +4963,19 @@ export default function({data, parentElement, setTriggerValue}) {
   if (!q.yuxari) { q.yuxari = true;   // bolme deyisende sehife evvelden baslayir
     document.addEventListener('pointerup', e => { const t = e.target.closest?.('[role="tab"]'); if (!t || t.closest('[class*="st-key-alt_"]')) return;
       for (const ms of [0, 60, 250, 600]) setTimeout(() => { for (let x = t; x; x = x.parentElement) if (x.scrollTop) x.scrollTop = 0; document.querySelector('[data-testid="stMain"]')?.scrollTo({top:0}); }, ms); }, true); }
+  if (!document.querySelector('.burger')) {   // telefonda soldan acilan menyu
+    const bg = document.createElement('button'); bg.type = 'button'; bg.className = 'burger'; bg.style.display = 'none';
+    bg.setAttribute('aria-label', 'Menu'); bg.setAttribute('aria-expanded', 'false');
+    bg.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    const qoy = ac_ => { document.body.classList.toggle('menyu-aciq', ac_); bg.setAttribute('aria-expanded', ac_); };
+    bg.onclick = () => qoy(!document.body.classList.contains('menyu-aciq'));
+    document.addEventListener('click', e => { if (!document.body.classList.contains('menyu-aciq') || bg.contains(e.target)) return;
+      const tab = e.target.closest?.('[role="tab"]');
+      if (tab) { setTimeout(() => qoy(false), 0); return; }
+      if (!e.target.closest?.('[role="tablist"]')) { e.preventDefault(); e.stopPropagation(); qoy(false); } }, true);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') qoy(false); });
+    document.body.append(bg);
+  }
   const ac = qutu.querySelector('.ac'), menyu = qutu.querySelector('.menyu');
   if (!menyu.childElementCount) {
     for (const [d, ad] of Object.entries(ADLAR)) {
@@ -5496,9 +5521,10 @@ if not os.environ.get("ANTHROPIC_API_KEY"):
     st.stop()
 
 isci = isci_al()
-if DEMO:
+if DEMO and dizayn(isci)[0] != DIZAYNLAR[0]:
     st.markdown('<style>@media (max-width:900px) { .stApp [data-testid="stTabs"] [role="tablist"]:not([class*="st-key-alt_"] *) { bottom:58px !important; border-radius:24px; } }</style>',
                 unsafe_allow_html=True)
+if DEMO:
     st.markdown('<div class="demo">Bu, nümunə paneldir. Şirkətlər və məlumatlar uydurmadır.</div>', unsafe_allow_html=True)
 veziyyet_zolagi(isci, isci.versiya)
 if isci.yeni_versiya and not os.environ.get("PANEL_BAT"):
