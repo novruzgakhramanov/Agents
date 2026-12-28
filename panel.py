@@ -5392,7 +5392,7 @@ if not GORUNUS.exists():
 
 
 # ---------- Panel ----------
-st.set_page_config(page_title="Mənim agentlərim", layout="wide")
+st.set_page_config(page_title="My agents" if DEMO else "Mənim agentlərim", layout="wide")
 gorunus, donme = dizayn(isci_al() if os.environ.get("ANTHROPIC_API_KEY") else None)
 fon, siqnallar = neyron_fon(donme)
 st.markdown(f"<style>{rengle(CSS, donme).replace('__FON__', fon)}{SEHER_CSS if gorunus == DIZAYNLAR[0] else ''}</style>", unsafe_allow_html=True)
