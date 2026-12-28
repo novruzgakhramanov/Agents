@@ -65,13 +65,13 @@ def hazirla():
     plan = ("ŞİRKƏT NƏ İSTƏYİR: qısa texniki söhbət və portfolionuzdan bir layihə.\nBu gün: cavab yazın və vaxtı təsdiqləyin (10 dəqiqə).\n"
             "Sabah: ən yaxşı layihənizi 5 dəqiqəlik danışığa hazırlayın.\nTƏKRARLA: React hooks, REST API, Git.")
     isler = [
-        is_("d6", "Python proqramçı", "Narın Studio", bildirildi=0, bildiris_vaxti=t + 3 * 3600),
-        is_("d1", "Veb proqramçı", "Nümunə Bank", "musahibe", 1, paket=plan, musahibe_vaxti=musahibe,
+        is_("d6", "Python proqramçı", "Pixel Studio", bildirildi=0, bildiris_vaxti=t + 3 * 3600),
+        is_("d1", "Veb proqramçı", "Sample Bank", "musahibe", 1, paket=plan, musahibe_vaxti=musahibe,
             cavab_xulase="Sizi müsahibəyə dəvət edir və portfolionuzu görmək istəyir"),
-        is_("d2", "React proqramçı", "Kür Tech", "cavab", 1, cavab_xulase="Müraciətinizi aldığını və cavab verəcəyini yazır"),
-        is_("d3", "Full-stack proqramçı", "Alatoran Soft", "gonderildi"),
-        is_("d4", "Python proqramçı", "Körpü Labs", "gonderildi"),
-        is_("d5", "IT dəstək mütəxəssisi", "Şimal IT", "gonderildi")]
+        is_("d2", "React proqramçı", "River Tech", "cavab", 1, cavab_xulase="Müraciətinizi aldığını və cavab verəcəyini yazır"),
+        is_("d3", "Full-stack proqramçı", "Summit Soft", "gonderildi"),
+        is_("d4", "Python proqramçı", "Bridge Labs", "gonderildi"),
+        is_("d5", "IT dəstək mütəxəssisi", "North IT", "gonderildi")]
     gonderilen = [{"id": i["id"], "vaxt": i["gonderme"], "gun": time.strftime("%Y-%m-%d", time.localtime(i["gonderme"])), "sirket": i["sirket"],
                    "vezife": i["basliq"].split(",")[0], "kime": i["kime"], "link": ""} for i in reversed(isler) if i["merhele"]]
     gonderilen = [{"id": f"k{n}", "vaxt": t - g * 86400, "gun": (indi - timedelta(days=g)).strftime("%Y-%m-%d"), "sirket": f"Demo {n}",
@@ -79,16 +79,16 @@ def hazirla():
     elanlar = [{"id": str(900000 + n), "basliq": a, "basliq_az": a, "sirket": c, "yer": [y], "bal": b, "email": "", "metn": "", "deqiq": True,
                 "sebeb": "Python və React təcrübəniz əsas tələblərə uyğundur", "catmayan": "Docker təcrübəsi",
                 "son_tarix": (indi + timedelta(days=g)).strftime("%Y-%m-%d")}
-               for n, (a, c, y, b, g) in enumerate((("Full-stack proqramçı", "Mavi Dalğa", "Distant", 91, 3), ("React proqramçı", "Kür Tech", "Tbilisi", 86, 6),
-                                                    ("Python proqramçı", "Ulduz Data", "Distant", 78, 9), ("QA mühəndis", "Test Evi", "Tbilisi", 66, 12),
-                                                    ("IT dəstək mütəxəssisi", "Şimal IT", "Tbilisi", 58, 5)))]
+               for n, (a, c, y, b, g) in enumerate((("Full-stack proqramçı", "Blue Wave", "Distant", 91, 3), ("React proqramçı", "River Tech", "Tbilisi", 86, 6),
+                                                    ("Python proqramçı", "Star Data", "Distant", 78, 9), ("QA mühəndis", "Test House", "Tbilisi", 66, 12),
+                                                    ("IT dəstək mütəxəssisi", "North IT", "Tbilisi", 58, 5)))]
     saat = lambda d: (indi - timedelta(minutes=d)).strftime("%d.%m %H:%M")
     yaz("novbe.json", isler)
     yaz("yaddas.json", {
         "avto": True, "sayt_qayda": 4, "sayt_vaxt": t, "vakansiyalar": elanlar, "baxilan": ["1"], "gonderilen": gonderilen,
-        "jurnal": [[saat(6), "CV göndərildi: Full-stack proqramçı, Alatoran Soft"], [saat(19), "CV göndərildi: Python proqramçı, Körpü Labs"],
-                   [saat(47), "Şirkət cavab yazdı (Müsahibə): Veb proqramçı, Nümunə Bank"], [saat(80), "Hazırlandı: Python proqramçı, Narın Studio"]],
-        "xulaseler": [{"hesab": "nino@example.com", "kimden": "Nümunə Bank", "movzu": "Interview", "nov": "cavab",
+        "jurnal": [[saat(6), "CV göndərildi: Full-stack proqramçı, Summit Soft"], [saat(19), "CV göndərildi: Python proqramçı, Bridge Labs"],
+                   [saat(47), "Şirkət cavab yazdı (Müsahibə): Veb proqramçı, Sample Bank"], [saat(80), "Hazırlandı: Python proqramçı, Pixel Studio"]],
+        "xulaseler": [{"hesab": "nino@example.com", "kimden": "Sample Bank", "movzu": "Interview", "nov": "cavab",
                        "xulase": "Sizi müsahibəyə dəvət edir və portfolionuzu görmək istəyir"}]})
     yaz("profil.txt", "Nino Example\nWeb Developer, Tbilisi\nnino@example.com\nReact, Python, SQL, Git\nEnglish, Georgian")
     yaz("token_nino@example.com.json", {"scopes": ["https://www.googleapis.com/auth/gmail.readonly", "https://www.googleapis.com/auth/gmail.send"]})

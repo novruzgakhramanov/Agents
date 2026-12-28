@@ -2309,7 +2309,7 @@ def isci_al():
         st.session_state["demo_isci"] = Isci()
     isci, t = st.session_state["demo_isci"], int(time.time()) % 60   # canli gorunsun deye agentler novbe ile "isleyir"
     if isci.yaddas["avto"]:
-        isci.veziyyetler = {"sayt": f"Elanlar oxunur və təhlil edilir: {t + 1}/25"} if t < 25 else {"poct": "CV hazırlanır: React proqramçı, Kür Tech"} if t > 40 else {}
+        isci.veziyyetler = {"sayt": f"Elanlar oxunur və təhlil edilir: {t + 1}/25"} if t < 25 else {"poct": "CV hazırlanır: React proqramçı, River Tech"} if t > 40 else {}
     else:
         isci.veziyyetler = {}
     return isci
@@ -4806,7 +4806,7 @@ const QELIB = Object.entries(__QELIB__).sort((a, b) => b[0].length - a[0].length
 const SIRA = {ka:0, en:1, ru:2}, ADLAR = {en:'English', az:'Azərbaycanca', ka:'ქართული', ru:'Русский'};
 const KENAR = '[data-testid="stHeader"],script,style,textarea,input,code,pre,svg,[role="img"],[data-testid="stIconMaterial"],[contenteditable],[data-tercume="yox"]';
 const q = window.__tercume ??= {dil:'az', luget:{}, gozleyen:new Map(), dugun:new Map(), atr:new Map()};
-try { q.dil = localStorage.getItem('panel_dil') || '__ESAS__'; } catch { q.dil = '__ESAS__'; }
+try { q.dil = '__ESAS__' === 'en' ? 'en' : localStorage.getItem('panel_dil') || '__ESAS__'; } catch {}
 
 const acar = m => { const s = []; return [m.trim().replace(/\s+/g, ' ').replace(/\d+/g, x => `{${s.push(x)}}`), s]; };
 const lazim = m => Object.hasOwn(HAZIR, acar(m)[0]) || (/\p{L}{2,}/u.test(m) && !/^\s*(IT|CV|Gmail|LinkedIn|apikey|Microsoft 365|[a-z]+(_[a-z0-9]+)+|[•\s,A-Z]+)\s*$/.test(m) && !/^(https?:\S+|\S+@\S+)$/.test(m.trim()));
