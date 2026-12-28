@@ -52,6 +52,9 @@ from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
+if Path(__file__).resolve().is_relative_to("/mount/src"):   # Streamlit Community Cloud: hamiya aciqdir, ona gore hemise numune
+    from numune import hazirla
+    os.environ["PANEL_DEMO"] = hazirla()
 DEMO = os.environ.get("PANEL_DEMO", "")   # demo.py verir: numune melumat qovlugu. Esl fayllara, AI-ye ve Gmail-e toxunmur
 QOVLUQ = Path(DEMO) if DEMO else Path(__file__).parent
 PROFIL = QOVLUQ / "profil.txt"
@@ -5081,8 +5084,8 @@ def bugun_duymeleri(isci, yolda, a, b):
 
 @st.fragment(run_every=3)
 def seher_sehnesi(isci):
-    isci = isci_al() if DEMO else isci
     """Arxa fonda gece Tbilisi: CV gonderilen sirketler yanan binalardir, ay ise agentdir."""
+    isci = isci_al() if DEMO else isci
     merhele = {i["id"]: i.get("merhele", "gonderildi") for i in isci.novbe if i["status"] == "gonderildi"}
     hamisi = [g for g in isci.yaddas["gonderilen"] if not g.get("catmadi")][::-1]
     nov = lambda g: merhele.get(g["id"], "gonderildi")
