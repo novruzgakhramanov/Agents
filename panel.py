@@ -409,7 +409,7 @@ function cek(z) {
   const [qx, qy] = Q.qulle; if (s % 2.2 < 1.1) { const g = c.createRadialGradient(qx, qy, 0, qx, qy, 15); g.addColorStop(0, '#ff5b4d'); g.addColorStop(1, 'rgba(255,80,70,0)'); c.fillStyle = g; c.fillRect(qx - 15, qy - 15, 30, 30); }
   for (const [p, v] of Q.P.lampa > .2 ? Q.masin : []) { const x = (((p + s * v) % 1 + 1) % 1) * W; c.fillStyle = v > 0 ? '#ff6a55' : '#fff2cf'; c.fillRect(x, su - 4, 7 * m, 2); c.globalAlpha = .3; c.fillRect(x - (v > 0 ? 16 : -6) * m, su - 3.6, 16 * m, 1.3); c.globalAlpha = 1; }
   ekse(c, s); ay(c, s); hava(c, s); atas(c, z); geri(c); sirketler(c, s); korpu(c, s); yagis(c, s);
-  if (Q.h.yazi && W > 1180) { c.textAlign = 'right'; c.font = `500 14px ${FI}`; c.fillStyle = 'rgba(255,255,255,.88)'; c.fillText(`${T('Tbilisi')}, ${Q.h.yazi}, ${T(Q.h.ad)}`, W - 62, 36); }
+  if (Q.h.yazi && W > 1180) { c.textAlign = 'right'; c.font = `500 14px ${FI}`; c.fillStyle = 'rgba(255,255,255,.88)'; c.fillText(`${T('Tbilisi')}, ${Q.h.yazi}, ${T(Q.h.ad)}`, W - 62, Q.d.numune ? 134 : 36); }
 }
 function dovr(z) {
   if (!Q.k?.isConnected) { Q.gedir = false; return; }
@@ -4803,10 +4803,10 @@ DIL_JS = r"""
 const HAZIR = __HAZIR__;   // {metn: [ka, en, ru]}
 const QELIB = Object.entries(__QELIB__).sort((a, b) => b[0].length - a[0].length)
   .map(([a, t]) => [new RegExp('^' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replaceAll('%', '(.+?)') + '$', 'su'), t]);
-const SIRA = {ka:0, en:1, ru:2}, ADLAR = {az:'Azərbaycanca', ka:'ქართული', en:'English', ru:'Русский'};
+const SIRA = {ka:0, en:1, ru:2}, ADLAR = {en:'English', az:'Azərbaycanca', ka:'ქართული', ru:'Русский'};
 const KENAR = '[data-testid="stHeader"],script,style,textarea,input,code,pre,svg,[role="img"],[data-testid="stIconMaterial"],[contenteditable],[data-tercume="yox"]';
 const q = window.__tercume ??= {dil:'az', luget:{}, gozleyen:new Map(), dugun:new Map(), atr:new Map()};
-try { q.dil = localStorage.getItem('panel_dil') || 'az'; } catch {}
+try { q.dil = localStorage.getItem('panel_dil') || '__ESAS__'; } catch { q.dil = '__ESAS__'; }
 
 const acar = m => { const s = []; return [m.trim().replace(/\s+/g, ' ').replace(/\d+/g, x => `{${s.push(x)}}`), s]; };
 const lazim = m => Object.hasOwn(HAZIR, acar(m)[0]) || (/\p{L}{2,}/u.test(m) && !/^\s*(IT|CV|Gmail|LinkedIn|apikey|Microsoft 365|[a-z]+(_[a-z0-9]+)+|[•\s,A-Z]+)\s*$/.test(m) && !/^(https?:\S+|\S+@\S+)$/.test(m.trim()));
@@ -4991,7 +4991,7 @@ def dil_duymeleri():
     s = st.session_state.setdefault("dil_cavabi", {})
     komponent = st.components.v2.component(
         "dil_duymeleri", html=DIL_HTML, css=rengle(DIL_CSS, dizayn(isci_al() if os.environ.get("ANTHROPIC_API_KEY") else None)[1]),
-        js=DIL_JS.replace("__HAZIR__", json.dumps(HAZIR_TERCUME, ensure_ascii=False)).replace(
+        js=DIL_JS.replace("__ESAS__", "en" if DEMO else "az").replace("__HAZIR__", json.dumps(HAZIR_TERCUME, ensure_ascii=False)).replace(
             "__QELIB__", json.dumps(QELIBLER, ensure_ascii=False)))
     istek = komponent(key="diller", data=s or {"hamisi": tercumeci_al().yaddas}, on_istek_change=lambda: None).istek
     if istek and istek["id"] != s.get("id") and istek["dil"] in TERCUME_DILLERI:
@@ -5175,7 +5175,7 @@ def seher_sehnesi(isci):
         '<canvas role="img" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none"></canvas><div class="binalar"></div>'))
     with st.container(key="seher"):
         sec = komponent(key="seher_k", on_sec_change=lambda: None, data={
-            "isde": bool(isci.veziyyet), "avto": isci.yaddas["avto"], "sehne": isci.yaddas.get("sehne", "Canlı"), "sevinc": xos, "geri": geri_sayim(isci),
+            "numune": DEMO, "isde": bool(isci.veziyyet), "avto": isci.yaddas["avto"], "sehne": isci.yaddas.get("sehne", "Canlı"), "sevinc": xos, "geri": geri_sayim(isci),
             "sirketler": [{"id": g["id"], "ad": g["sirket"] or g["vezife"], "sirket": bool(g["sirket"]), "nov": nov(g), "hal": MERHELELER[nov(g)]}
                           for g in hamisi[:6]]}).sec
     if sec and sec["t"] != st.session_state.get("sec_t"):
