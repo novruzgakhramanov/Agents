@@ -1,0 +1,15 @@
+# Sexsi melumat ve acarlar: hec vaxt GitHub-a getmesin
+acar.json
+credentials.json
+token_*.json
+linkedin.json
+bildiris.json
+profil.txt
+novbe.json
+yaddas.json
+xerc.json
+tercume.json
+elan_metnleri.json
+ofis_fayllari/
+baslat.bat
+__pycache__/

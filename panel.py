@@ -52,7 +52,8 @@ from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
-QOVLUQ = Path(__file__).parent
+DEMO = os.environ.get("PANEL_DEMO", "")   # demo.py verir: numune melumat qovlugu. Esl fayllara, AI-ye ve Gmail-e toxunmur
+QOVLUQ = Path(DEMO) if DEMO else Path(__file__).parent
 PROFIL = QOVLUQ / "profil.txt"
 OXUMAQ = ["https://www.googleapis.com/auth/gmail.readonly"]
 GONDERMEK = ["https://www.googleapis.com/auth/gmail.send"]
@@ -83,7 +84,20 @@ def xerci_yaz(model, cavab):
         XERC.write_text(json.dumps(x), encoding="utf-8")
 
 
+def demo_dayan():
+    """Numune panelde AI, gonderme ve yaddasa yazma yoxdur."""
+    if DEMO:
+        st.info("Bu, nümunə paneldir: burada AI işləmir, heç nə göndərilmir və saxlanmır.")
+        st.stop()
+
+
+class DemoNovbe:
+    def put(self, _):
+        demo_dayan()
+
+
 def claude(model, telimat, mesajlar, aletler=None):
+    demo_dayan()
     elave = {"tools": aletler} if aletler else {}
     cavab = anthropic.Anthropic(max_retries=5).messages.create(
         model=model, max_tokens=21000, system=telimat, messages=mesajlar, **elave)
@@ -114,10 +128,13 @@ ACAR_FAYLI = QOVLUQ / "acar.json"
 
 
 def acari_saxla(acar):
+    demo_dayan()
     ACAR_FAYLI.write_text(json.dumps({"anthropic": acar}), encoding="utf-8")
 
 
-if not os.environ.get("ANTHROPIC_API_KEY") and ACAR_FAYLI.exists():
+if DEMO:
+    os.environ["ANTHROPIC_API_KEY"] = "demo"
+elif not os.environ.get("ANTHROPIC_API_KEY") and ACAR_FAYLI.exists():
     os.environ["ANTHROPIC_API_KEY"] = json.loads(oxu(ACAR_FAYLI)).get("anthropic", "")
 
 
@@ -130,6 +147,7 @@ def bildiris_ayari():
 
 
 def whatsapp(metn, ayar):
+    demo_dayan()
     try:
         c = requests.get("https://api.callmebot.com/whatsapp.php", timeout=40, params={
             "phone": ayar["telefon"], "text": metn[:900], "apikey": ayar["acar"]})
@@ -633,6 +651,8 @@ CSS = """
   border-bottom:1px solid var(--xett) !important; color:var(--metn); } .cedvel th { color:var(--solgun); font-weight:600; } .cedvel a { color:var(--siqnal) !important; }
 [data-testid="stAppDeployButton"] { display:none; }
 
+.demo { width:fit-content; padding:6px 14px; border-radius:10px; background:rgba(255,205,120,.16); border:1px solid rgba(255,205,120,.45); color:#ffe2ad; font-size:.92rem; }
+
 /* Lovheler */
 [class*="st-key-lovhe"] { background:var(--sethe); border:1px solid var(--xett) !important;
   border-radius:18px !important; padding:24px !important; }
@@ -787,6 +807,7 @@ def hesablar():
 
 
 def google_girisi(unvan=None):
+    demo_dayan()
     """Oxumaq ve gondermek icazesi alir, hesabin unvanini qaytarir."""
     axin = InstalledAppFlow.from_client_secrets_file(
         str(QOVLUQ / "credentials.json"), OXUMAQ + GONDERMEK)
@@ -925,6 +946,7 @@ def email_unvani():
 
 
 def email_bildiris(metn, ayar, movzu="", cv=""):
+    demo_dayan()
     """Oz unvanina mektub: telefonda Gmail tetbiqi bildiris verir."""
     m = EmailMessage()
     m["To"], m["Subject"] = ayar["kime"], f"{BILDIRIS_MOVZUSU}: {(movzu or metn.splitlines()[0])[:120]}"
@@ -1358,6 +1380,9 @@ class Isci:
         self.bildirisler, self.son_bildiris, self.xatirlatma_vaxti = [], 0, 0
         self.tamamla_vaxti = self.cavab_vaxti = 0
         self.veziyyetler, self.xetalar, self.son, self.versiya = {}, {}, "", 0
+        if DEMO:
+            self.isler = self.sayt_isleri = DemoNovbe()
+            return
         # Poct ve sayt bir-birini gozlemir
         threading.Thread(target=self.dovr, args=(self.isler,), name="poct", daemon=True).start()
         threading.Thread(target=self.dovr, args=(self.sayt_isleri,), name="sayt", daemon=True).start()
@@ -1374,6 +1399,8 @@ class Isci:
     def saxla(self):
         with self.kilid:
             self.versiya += 1
+            if DEMO:   # her ziyaretcinin deyisikliyi yalniz onun oz sehifesindedir
+                return
             NOVBE.write_text(json.dumps(self.novbe, ensure_ascii=False, indent=1), encoding="utf-8")
             YADDAS.write_text(json.dumps(self.yaddas, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -1414,6 +1441,8 @@ class Isci:
                     self.xetalar[is_[0]] = f"jobs.ge açılmadı ({type(xeta).__name__})"
                 except ValueError as xeta:
                     self.xetalar[is_[0]] = str(xeta)[:300]
+                except anthropic.AuthenticationError:
+                    self.xetalar[is_[0]] = "API açarı səhvdir və ya silinib. Paneli dayandırın, acar.json faylını silin və paneli yenidən açıb düzgün açarı yazın."
                 except Exception as xeta:
                     self.xetalar[is_[0]] = f"{type(xeta).__name__}: {xeta}"[:300]
                 if is_[0] == "sayt":
@@ -1596,6 +1625,7 @@ class Isci:
         return "" if gondere_biler(i["hesab"]) else f"{i['hesab']} hesabının göndərmə icazəsi yoxdur."
 
     def gonder_is(self, i, yeni=None):
+        demo_dayan()
         """Tesdiqlenmis isi gonderir. Bir is yalniz bir defe gedir. Xeta metni ve ya bos qaytarir."""
         with self.kilid:
             if i["status"] != "gozleyir":
@@ -1927,6 +1957,7 @@ class Isci:
         self.saxla()
 
     def axtarisi_sifirla(self):
+        demo_dayan()
         """Melumat deyisende elanlara yeniden baxilir; gedən kohne axtarisin neticesi yazilmir."""
         with self.kilid:
             self.nesil += 1
@@ -2230,8 +2261,21 @@ class Isci:
 
 
 @st.cache_resource
-def isci_al():
+def ortaq_isci():
     return Isci()
+
+
+def isci_al():
+    if not DEMO:
+        return ortaq_isci()
+    if "demo_isci" not in st.session_state:
+        st.session_state["demo_isci"] = Isci()
+    isci, t = st.session_state["demo_isci"], int(time.time()) % 60   # canli gorunsun deye agentler novbe ile "isleyir"
+    if isci.yaddas["avto"]:
+        isci.veziyyetler = {"sayt": f"Elanlar oxunur və təhlil edilir: {t + 1}/25"} if t < 25 else {"poct": "CV hazırlanır: React proqramçı, Kür Tech"} if t > 40 else {}
+    else:
+        isci.veziyyetler = {}
+    return isci
 
 
 # --- Bolmeler ---
@@ -2270,7 +2314,7 @@ def tesdiq_karti(isci, i):
             x, y = st.columns([4, 1], vertical_alignment="center")
             vaxt = i.get("bildiris_vaxti")
             x.info("Agent bunu özü göndərəcək" + (
-                f", {time.strftime('%H:%M', time.localtime(vaxt + AVTO_GOZLEME))}-dən sonra." if vaxt else ": əvvəlcə sizə email göndərir."))
+                f", {time.strftime('%H', time.localtime(vaxt + AVTO_GOZLEME))}\\:{time.strftime('%M', time.localtime(vaxt + AVTO_GOZLEME))}-dən sonra." if vaxt else ": əvvəlcə sizə email göndərir."))
             if y.button("Dayandır", key=f"dayan_{i['id']}"):
                 i["dayandir"] = True
                 isci.saxla()
@@ -2407,6 +2451,7 @@ def cv_faylini_oxu(fayl):
 
 
 def profili_saxla(isci, metn):
+    demo_dayan()
     PROFIL.write_text(metn.strip(), encoding="utf-8")
     isci.axtarisi_sifirla()   # yeni melumatla elanlara yeniden bal verilir
     isci.saxla()
@@ -2434,6 +2479,7 @@ def saxlanan_profil(isci, saxlanan):
             st.warning("Saxlanan məlumat silinsin? Agent CV yaza bilməyəcək.")
             d, e = st.columns(2)
             if d.button("Bəli, sil", key="mel_sil_ok"):
+                demo_dayan()
                 PROFIL.unlink(missing_ok=True)
                 st.session_state.pop("mel_silinsin")
                 st.rerun()
@@ -3679,6 +3725,7 @@ def linkedin_ayari():
 
 
 def linkedin_giris(kimlik, sirr):
+    demo_dayan()
     """LinkedIn-in resmi OAuth girisi. Parol panele yazilmir, icaze LinkedIn sehifesinde verilir."""
     veziyyet, cavab = uuid.uuid4().hex, {}
 
@@ -3864,6 +3911,7 @@ def kod_bolmesi():
 
 # ---------- 9. Ayarlar ----------
 def nisan_yarat():
+    demo_dayan()
     """Masaustune bir klikle acan nisan qoyur (yalniz Windows)."""
     bat = QOVLUQ / "baslat.bat"
     bat.write_text(
@@ -4027,6 +4075,11 @@ def ayarlar_bolmesi(isci):
 # ---------- Dil: AZ, KA, EN, RU ----------
 # Interfeysin hazir tercumeleri; qalanini (elanlar, xulaseler) AI bir defe tercume edib yadda saxlayir
 HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
+    "Bu, nümunə paneldir.": ("ეს სანიმუშო პანელია.", "This is a demo panel.", "Это демо-панель."),
+    "Şirkətlər və məlumatlar uydurmadır.": ("კომპანიები და მონაცემები გამოგონილია.", "The companies and data are fictional.", "Компании и данные вымышлены."),
+    "Bu, nümunə paneldir: burada AI işləmir, heç nə göndərilmir və saxlanmır.": ("ეს სანიმუშო პანელია: აქ AI არ მუშაობს, არაფერი იგზავნება და ინახება.", "This is a demo panel: AI is off here and nothing is sent or saved.", "Это демо-панель: ИИ отключён, ничего не отправляется и не сохраняется."),
+    "API açarı səhvdir və ya silinib.": ("API გასაღები არასწორია ან წაშლილია.", "The API key is wrong or was deleted.", "API-ключ неверный или удалён."),
+    "Paneli dayandırın, acar.json faylını silin və paneli yenidən açıb düzgün açarı yazın.": ("გააჩერეთ პანელი, წაშალეთ acar.json, ხელახლა გახსენით და ჩაწერეთ სწორი გასაღები.", "Stop the panel, delete acar.json, open it again and enter the correct key.", "Остановите панель, удалите acar.json, откройте её снова и введите правильный ключ."),
     "İşlər": ("სამუშაო", "Jobs", "Работа"),
     "Poçt": ("ფოსტა", "Mail", "Почта"),
     "Fayllar": ("ფაილები", "Files", "Файлы"),
@@ -4794,6 +4847,9 @@ class Tercumeci:
 
     def al(self, dil, metnler):
         luget = self.yaddas.setdefault(dil, {})
+        if DEMO:
+            hisse = lambda x: luget.get(x) or luget.get(x.lstrip(": "), x)
+            return {m: luget.get(m) or ", ".join(map(hisse, m.split(", "))) for m in metnler}
         with self.kilid:
             yeni = [m for m in metnler if m not in luget and (dil, m) not in self.gedir
                     and self.cehd.get((dil, m), (0, 0))[1] <= time.time()]
@@ -5025,6 +5081,7 @@ def bugun_duymeleri(isci, yolda, a, b):
 
 @st.fragment(run_every=3)
 def seher_sehnesi(isci):
+    isci = isci_al() if DEMO else isci
     """Arxa fonda gece Tbilisi: CV gonderilen sirketler yanan binalardir, ay ise agentdir."""
     merhele = {i["id"]: i.get("merhele", "gonderildi") for i in isci.novbe if i["status"] == "gonderildi"}
     hamisi = [g for g in isci.yaddas["gonderilen"] if not g.get("catmadi")][::-1]
@@ -5278,6 +5335,8 @@ if not os.environ.get("ANTHROPIC_API_KEY"):
     st.stop()
 
 isci = isci_al()
+if DEMO:
+    st.markdown('<div class="demo">Bu, nümunə paneldir. Şirkətlər və məlumatlar uydurmadır.</div>', unsafe_allow_html=True)
 veziyyet_zolagi(isci, isci.versiya)
 gozleyen_say = len(isci.sizi_gozleyen())
 if gozleyen_say:  # menyuda say nisani
