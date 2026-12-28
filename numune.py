@@ -1,8 +1,10 @@
 """Numune panelin uydurma melumatlari. Real sirket, adam ve ya CV yoxdur."""
 import json
 import os
+import shutil
 import tempfile
 import time
+import zlib
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -41,10 +43,12 @@ def hazirla():
     os.environ["TZ"] = "Asia/Tbilisi"
     if hasattr(time, "tzset"):
         time.tzset()
-    QOVLUQ = Path(tempfile.gettempdir()) / f"agent_panel_demo_{time.strftime('%Y%m%d')}"
-    if (QOVLUQ / "hazirdir").exists():
-        return str(QOVLUQ)
-    QOVLUQ.mkdir(parents=True, exist_ok=True)
+    imza = zlib.crc32(Path(__file__).read_bytes())
+    hedef = Path(tempfile.gettempdir()) / f"agent_panel_demo_{time.strftime('%Y%m%d')}_{imza:08x}"
+    if hedef.exists():
+        return str(hedef)
+    # Ayrica qovluqda yazilir, sonra birden yerine qoyulur: eyni anda iki neferin acmasi fayli korlamir
+    QOVLUQ = Path(tempfile.mkdtemp(prefix="agent_panel_demo_"))
     indi, t = datetime.now(), time.time()
     yaz = lambda ad, x: (QOVLUQ / ad).write_text(x if isinstance(x, str) else json.dumps(x, ensure_ascii=False), encoding="utf-8")
     ats = {"bal": 86, "catisan": "Docker", "uydurma_var": False, "uydurma": ""}
@@ -89,5 +93,8 @@ def hazirla():
     yaz("profil.txt", "Nino Example\nWeb Developer, Tbilisi\nnino@example.com\nReact, Python, SQL, Git\nEnglish, Georgian")
     yaz("token_nino@example.com.json", {"scopes": ["https://www.googleapis.com/auth/gmail.readonly", "https://www.googleapis.com/auth/gmail.send"]})
     yaz("tercume.json", {d: {k: v[n] for k, v in TERCUME.items()} for n, d in enumerate(("ka", "en", "ru"))})
-    yaz("hazirdir", "1")
-    return str(QOVLUQ)
+    try:
+        QOVLUQ.rename(hedef)
+    except OSError:   # basqasi evvel yazib
+        shutil.rmtree(QOVLUQ, ignore_errors=True)
+    return str(hedef)
