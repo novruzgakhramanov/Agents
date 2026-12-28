@@ -810,8 +810,8 @@ def hesablar():
 
 
 def google_girisi(unvan=None):
-    demo_dayan()
     """Oxumaq ve gondermek icazesi alir, hesabin unvanini qaytarir."""
+    demo_dayan()
     axin = InstalledAppFlow.from_client_secrets_file(
         str(QOVLUQ / "credentials.json"), OXUMAQ + GONDERMEK)
     elave = {"login_hint": unvan} if unvan else {}
@@ -949,8 +949,8 @@ def email_unvani():
 
 
 def email_bildiris(metn, ayar, movzu="", cv=""):
-    demo_dayan()
     """Oz unvanina mektub: telefonda Gmail tetbiqi bildiris verir."""
+    demo_dayan()
     m = EmailMessage()
     m["To"], m["Subject"] = ayar["kime"], f"{BILDIRIS_MOVZUSU}: {(movzu or metn.splitlines()[0])[:120]}"
     m["X-Menim-Agentim"] = "bildiris"
@@ -1393,9 +1393,11 @@ class Isci:
         self.bildirisler, self.son_bildiris, self.xatirlatma_vaxti = [], 0, 0
         self.tamamla_vaxti = self.cavab_vaxti = 0
         self.veziyyetler, self.xetalar, self.son, self.versiya = {}, {}, "", 0
+        self.yeni_versiya = False
         if DEMO:
             self.isler = self.sayt_isleri = DemoNovbe()
             return
+        threading.Thread(target=self.yenilenme_dovru, name="yenilenme", daemon=True).start()
         # Poct ve sayt bir-birini gozlemir
         threading.Thread(target=self.dovr, args=(self.isler,), name="poct", daemon=True).start()
         threading.Thread(target=self.dovr, args=(self.sayt_isleri,), name="sayt", daemon=True).start()
@@ -1416,6 +1418,28 @@ class Isci:
                 return
             NOVBE.write_text(json.dumps(self.novbe, ensure_ascii=False, indent=1), encoding="utf-8")
             YADDAS.write_text(json.dumps(self.yaddas, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    def yenilenme_dovru(self):
+        """panel.py deyisende baslat.bat ile acilmis panel ozunu yeniden baslayir. Is gedirse, bitmesini gozleyir."""
+        fayl = Path(__file__)
+        ilk, evvelki, gozleme = fayl.stat().st_mtime, 0, 0
+        while True:
+            time.sleep(4)
+            try:
+                indi = fayl.stat().st_mtime
+                if indi == ilk or indi != evvelki:   # yazilma bitene qeder gozleyir
+                    evvelki = indi
+                    continue
+                compile(fayl.read_text(encoding="utf-8"), str(fayl), "exec")   # yarimciq ve ya xarab faylla baslamir
+            except (OSError, SyntaxError, ValueError):
+                continue
+            self.yeni_versiya = True
+            gonderilir = any(i["status"] == "gonderilir" for i in self.novbe)
+            gozleme += 1
+            if os.environ.get("PANEL_BAT") and not gonderilir and (not any(self.veziyyetler.values()) or gozleme > 150):
+                with self.kilid:
+                    self.saxla()
+                    os._exit(75)
 
     def dovr(self, novbe):
         poct_vaxti = 0
@@ -1638,8 +1662,8 @@ class Isci:
         return "" if gondere_biler(i["hesab"]) else f"{i['hesab']} hesabının göndərmə icazəsi yoxdur."
 
     def gonder_is(self, i, yeni=None):
-        demo_dayan()
         """Tesdiqlenmis isi gonderir. Bir is yalniz bir defe gedir. Xeta metni ve ya bos qaytarir."""
+        demo_dayan()
         with self.kilid:
             if i["status"] != "gozleyir":
                 return "Bu iş artıq göndərilib və ya rədd edilib."
@@ -1970,8 +1994,8 @@ class Isci:
         self.saxla()
 
     def axtarisi_sifirla(self):
-        demo_dayan()
         """Melumat deyisende elanlara yeniden baxilir; gedən kohne axtarisin neticesi yazilmir."""
+        demo_dayan()
         with self.kilid:
             self.nesil += 1
             self.yaddas.update(baxilan=[], vakansiyalar=[{**e, "bal": -2} for e in self.yaddas["vakansiyalar"]])
@@ -3738,8 +3762,8 @@ def linkedin_ayari():
 
 
 def linkedin_giris(kimlik, sirr):
-    demo_dayan()
     """LinkedIn-in resmi OAuth girisi. Parol panele yazilmir, icaze LinkedIn sehifesinde verilir."""
+    demo_dayan()
     veziyyet, cavab = uuid.uuid4().hex, {}
 
     class Qebul(BaseHTTPRequestHandler):
@@ -3923,14 +3947,36 @@ def kod_bolmesi():
 
 
 # ---------- 9. Ayarlar ----------
-def nisan_yarat():
-    demo_dayan()
-    """Masaustune bir klikle acan nisan qoyur (yalniz Windows)."""
+BAT = """@echo off
+title Menim agentlerim
+cd /d "%~dp0"
+netstat -ano | findstr "LISTENING" | findstr ":8501 " >nul && (start http://localhost:8501 & exit /b)
+set PANEL_BAT=1
+:bas
+python -m streamlit run panel.py --server.port 8501
+if errorlevel 76 goto son
+if errorlevel 75 goto yeni
+goto son
+:yeni
+set STREAMLIT_SERVER_HEADLESS=true
+timeout /t 2 /nobreak >nul
+goto bas
+:son
+pause
+"""
+
+
+def bat_yaz():
+    """baslat.bat: panel 75 kodu ile baglananda (fayl yenilenib) onu ozu yeniden acir."""
     bat = QOVLUQ / "baslat.bat"
-    bat.write_text(
-        "@echo off\r\ntitle Menim agentlerim\r\ncd /d \"%~dp0\"\r\n"
-        "netstat -ano | findstr \"LISTENING\" | findstr \":8501 \" >nul && (start http://localhost:8501 & exit /b)\r\n"
-        "python -m streamlit run panel.py --server.port 8501\r\npause\r\n", encoding="ascii", newline="")
+    bat.write_text(BAT.replace("\n", "\r\n"), encoding="ascii", newline="")
+    return bat
+
+
+def nisan_yarat():
+    """Masaustune bir klikle acan nisan qoyur (yalniz Windows)."""
+    demo_dayan()
+    bat = bat_yaz()
     emr = ("$s=(New-Object -ComObject WScript.Shell).CreateShortcut("
            "[IO.Path]::Combine([Environment]::GetFolderPath('Desktop'),'Menim agentlerim.lnk'));"
            "$s.TargetPath=$env:AGENT_BAT;$s.WorkingDirectory=$env:AGENT_DIR;$s.WindowStyle=7;"
@@ -4088,6 +4134,10 @@ def ayarlar_bolmesi(isci):
 # ---------- Dil: AZ, KA, EN, RU ----------
 # Interfeysin hazir tercumeleri; qalanini (elanlar, xulaseler) AI bir defe tercume edib yadda saxlayir
 HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
+    "Panelin yeni versiyası var.": ("პანელის ახალი ვერსიაა.", "A new version of the panel is available.", "Есть новая версия панели."),
+    "CMD pəncərəsini bağlayın və AGENTS qovluğunda baslat faylına iki dəfə basın.": (
+        "დახურეთ CMD და AGENTS საქაღალდეში ორჯერ დააწკაპუნეთ ფაილზე baslat.", "Close the CMD window and double-click the baslat file in the AGENTS folder.",
+        "Закройте окно CMD и дважды щёлкните файл baslat в папке AGENTS."),
     "hə": ("კი", "yes", "да"),
     "yox": ("არა", "no", "нет"),
     "Choose an option": ("აირჩიეთ", "Choose an option", "Выберите"),
@@ -5373,6 +5423,8 @@ if DEMO:
                 unsafe_allow_html=True)
     st.markdown('<div class="demo">Bu, nümunə paneldir. Şirkətlər və məlumatlar uydurmadır.</div>', unsafe_allow_html=True)
 veziyyet_zolagi(isci, isci.versiya)
+if isci.yeni_versiya and not os.environ.get("PANEL_BAT"):
+    st.info("Panelin yeni versiyası var. CMD pəncərəsini bağlayın və AGENTS qovluğunda baslat faylına iki dəfə basın.")
 gozleyen_say = len(isci.sizi_gozleyen())
 if gozleyen_say:  # menyuda say nisani
     st.markdown(f"""<style>[data-testid="stTabs"] [role="tab"]:nth-of-type(2)::after {{ content:"{gozleyen_say}";
