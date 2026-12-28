@@ -1227,7 +1227,19 @@ def cv_docx(metn, uslub="Klassik"):
     return bufer.getvalue()
 
 
+def pdf_srifti():
+    """(adi, qalin) srift fayllari; komputerde yoxdursa None."""
+    for qovluq, adi, qalin in (("C:/Windows/Fonts", "segoeui.ttf", "segoeuib.ttf"),
+                               ("/usr/share/fonts/truetype/dejavu", "DejaVuSans.ttf", "DejaVuSans-Bold.ttf")):
+        a, q = Path(qovluq) / adi, Path(qovluq) / qalin
+        if a.exists() and q.exists():
+            return a, q
+    return None
+
+
 def pdf_var():
+    if not pdf_srifti():
+        return False
     try:
         import fpdf  # noqa: F401
         return True
@@ -1242,9 +1254,7 @@ def cv_pdf(metn, uslub="Klassik"):
     pdf = FPDF(format="A4")
     pdf.set_margins(20, 18, 20)
     pdf.set_auto_page_break(True, 18)
-    win, linux = Path("C:/Windows/Fonts"), Path("/usr/share/fonts/truetype/dejavu")
-    adi, qalin = ((win / "segoeui.ttf", win / "segoeuib.ttf") if (win / "segoeui.ttf").exists()
-                  else (linux / "DejaVuSans.ttf", linux / "DejaVuSans-Bold.ttf"))
+    win, (adi, qalin) = Path("C:/Windows/Fonts"), pdf_srifti()
     pdf.add_font("cv", "", str(adi))
     pdf.add_font("cv", "B", str(qalin))
     if (win / "sylfaen.ttf").exists():   # gurcu herfleri ucun ehtiyat srift
