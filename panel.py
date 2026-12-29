@@ -411,7 +411,7 @@ function cek(z) {
   const [qx, qy] = Q.qulle; if (s % 2.2 < 1.1) { const g = c.createRadialGradient(qx, qy, 0, qx, qy, 15); g.addColorStop(0, '#ff5b4d'); g.addColorStop(1, 'rgba(255,80,70,0)'); c.fillStyle = g; c.fillRect(qx - 15, qy - 15, 30, 30); }
   for (const [p, v] of Q.P.lampa > .2 ? Q.masin : []) { const x = (((p + s * v) % 1 + 1) % 1) * W; c.fillStyle = v > 0 ? '#ff6a55' : '#fff2cf'; c.fillRect(x, su - 4, 7 * m, 2); c.globalAlpha = .3; c.fillRect(x - (v > 0 ? 16 : -6) * m, su - 3.6, 16 * m, 1.3); c.globalAlpha = 1; }
   ekse(c, s); ay(c, s); hava(c, s); atas(c, z); geri(c); sirketler(c, s); korpu(c, s); yagis(c, s);
-  if (Q.h.yazi && W > 1180 && W < 1800) { c.textAlign = 'right'; c.font = `500 14px ${FI}`; c.fillStyle = 'rgba(255,255,255,.88)'; c.fillText(`${T('Tbilisi')}, ${Q.h.yazi}, ${T(Q.h.ad)}`, W - 62, Q.d.numune ? 134 : 36); }
+  if (Q.h.yazi && W > 1180 && W < 1800) { c.textAlign = 'right'; c.font = `500 14px ${FI}`; c.fillStyle = 'rgba(255,255,255,.88)'; c.fillText(`${T('Tbilisi')}, ${Q.h.yazi}, ${T(Q.h.ad)}`, W - 62, 134); }
 }
 function dovr(z) {
   if (!Q.k?.isConnected) { Q.gedir = false; return; }
