@@ -4356,7 +4356,7 @@ HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
     "Vacib məktublar": ("მნიშვნელოვანი წერილები", "Important emails", "Важные письма"),
     "Gmail-ə keç": ("Gmail-ზე გადასვლა", "Go to Gmail", "Перейти в Gmail"),
     "jobs.ge axtarış linki": ("jobs.ge-ს საძიებო ბმული", "jobs.ge search link", "Ссылка поиска jobs.ge"),
-    "İndi axtar": ("ახლავე მოძებნე", "Search now", "Искать сейчас"),
+    "İndi axtar": ("ახლავე ძებნა", "Search now", "Искать сейчас"),
     "Göstər": ("ჩვენება", "Show", "Показать"),
     "Hamısı": ("ყველა", "All", "Все"),
     "Uyğun ({1}+)": ("შესაფერისი ({1}+)", "Good match ({1}+)", "Подходящие ({1}+)"),
@@ -4364,7 +4364,7 @@ HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
     "Daha çox göstər ({1})": ("მეტის ჩვენება ({1})", "Show more ({1})", "Показать ещё ({1})"),
     "Təhlil edilir, təsvir və tələblər birazdan görünəcək": ("მიმდინარეობს ანალიზი, აღწერა მალე გამოჩნდება", "Being analyzed, details will appear shortly", "Идёт анализ, описание скоро появится"),
     "Avtomatik işləsin: poçt {1} dəqiqədən bir, jobs.ge {2} saatdan bir": ("ავტომატური რეჟიმი: ფოსტა ყოველ {1} წუთში, jobs.ge ყოველ {2} საათში", "Run automatically: mail every {1} minutes, jobs.ge every {2} hours", "Автоматически: почта каждые {1} минут, jobs.ge каждые {2} часа"),
-    "İndi yoxla": ("ახლავე შეამოწმე", "Check now", "Проверить сейчас"),
+    "İndi yoxla": ("ახლავე შემოწმება", "Check now", "Проверить сейчас"),
     "Təsdiqlə və göndər": ("დადასტურება და გაგზავნა", "Approve and send", "Подтвердить и отправить"),
     "Təsdiqlə": ("დადასტურება", "Approve", "Подтвердить"),
     "Rədd et": ("უარყოფა", "Reject", "Отклонить"),
@@ -4385,7 +4385,7 @@ HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
     "Təcrübə, təhsil, bacarıqlar, dillər, əlaqə": ("გამოცდილება, განათლება, უნარები, ენები, კონტაქტი", "Experience, education, skills, languages, contact", "Опыт, образование, навыки, языки, контакты"),
     "Məlumatlar düzdür, saxla": ("მონაცემები სწორია, შენახვა", "Details are correct, save", "Данные верны, сохранить"),
     "İş elanı": ("ვაკანსია", "Job posting", "Вакансия"),
-    "Agentə ver": ("აგენტს გადაეცი", "Give to agent", "Передать агенту"),
+    "Agentə ver": ("აგენტისთვის გადაცემა", "Give to agent", "Передать агенту"),
     "Qoşulan hesablar:": ("დაკავშირებული ანგარიშები:", "Connected accounts:", "Подключённые аккаунты:"),
     "Hesab əlavə et": ("ანგარიშის დამატება", "Add account", "Добавить аккаунт"),
     "Vacib ({1})": ("მნიშვნელოვანი ({1})", "Important ({1})", "Важные ({1})"),
@@ -4457,12 +4457,12 @@ HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
     "Gmail icazəsinin vaxtı bitib, hesabı Gmail bölməsində yenidən qoşun": ("Gmail-ის ნებართვას ვადა გაუვიდა, ანგარიში ხელახლა დააკავშირეთ Gmail-ის განყოფილებაში", "Gmail permission has expired, reconnect the account in the Gmail section", "Срок доступа к Gmail истёк, подключите аккаунт заново в разделе Gmail"),
     "icazənin vaxtı bitib, Gmail bölməsində yenidən qoşun": ("ნებართვას ვადა გაუვიდა, ხელახლა დააკავშირეთ Gmail-ის განყოფილებაში", "permission has expired, reconnect it in the Gmail section", "срок доступа истёк, подключите заново в разделе Gmail"),
     "Elan oxunur": ("განცხადება იკითხება", "Reading the listing", "Читается объявление"),
-    "CV yazmaq üçün CV və müraciət bölməsində məlumatlarınızı saxlayın.": ("CV-ს შესაქმნელად შეინახეთ თქვენი მონაცემები განყოფილებაში „CV და განაცხადი“.", "To write a CV, save your details in the CV and application section.", "Чтобы создать CV, сохраните свои данные в разделе «CV и отклик»."),
+    "CV yazmaq üçün CV və müraciət bölməsində məlumatlarınızı saxlayın.": ("CV-ს შესაქმნელად შეინახეთ თქვენი მონაცემები განყოფილებაში „CV და განაცხადი“.", "To write a CV, save your details in the CV and applications section.", "Чтобы создать CV, сохраните свои данные в разделе «Резюме и отклики»."),
     "jobs.ge-də elan tapılmadı.": ("jobs.ge-ზე განცხადება ვერ მოიძებნა.", "No listings found on jobs.ge.", "На jobs.ge объявлений не найдено."),
     "Linki yoxlayın, saytın quruluşu dəyişmiş ola bilər.": ("შეამოწმეთ ბმული, შესაძლოა საიტის სტრუქტურა შეიცვალა.", "Check the link, the site layout may have changed.", "Проверьте ссылку, структура сайта могла измениться."),
     "jobs.ge yer filtri tapılmadı, yeri AI elanın mətnindən müəyyən edir": ("jobs.ge-ის მდებარეობის ფილტრი ვერ მოიძებნა, ადგილს AI ტექსტიდან ადგენს", "jobs.ge location filter not found, AI reads the location from the listing text", "Фильтр места на jobs.ge не найден, ИИ определяет место по тексту"),
     "Elan başlıqları seçilir": ("ირჩევა განცხადებების სათაურები", "Picking listing titles", "Отбираются заголовки объявлений"),
-    "Elanlar oxunur və təhlil edilir: {1}/{2}": ("განცხადებები იკითხება და ანალიზდება: {1}/{2}", "Reading and analysing listings: {1}/{2}", "Объявления читаются и анализируются: {1}/{2}"),
+    "Elanlar oxunur və təhlil edilir: {1}/{2}": ("განცხადებები იკითხება და ანალიზდება: {1}/{2}", "Reading and analyzing listings: {1}/{2}", "Объявления читаются и анализируются: {1}/{2}"),
     "Elanlar oxunur: {1}/{2}": ("განცხადებები იკითხება: {1}/{2}", "Reading listings: {1}/{2}", "Объявления читаются: {1}/{2}"),
     "Günlük hədəf üçün vakansiya seçilir": ("დღის მიზნისთვის ვაკანსია ირჩევა", "Choosing vacancies for the daily target", "Подбирается вакансия для дневной цели"),
     "Bu mətndə məlumatlarınıza uyğun yeni elan tapılmadı.": ("ამ ტექსტში თქვენთვის შესაფერისი ახალი განცხადება ვერ მოიძებნა.", "No new listing matching your details was found in this text.", "В этом тексте не найдено новых подходящих вам объявлений."),
@@ -4480,7 +4480,7 @@ HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
     "Məktuba və CV-yə bax, düzəlt": ("წერილისა და CV-ს ნახვა, შესწორება", "View and edit the letter and CV", "Посмотреть и исправить письмо и CV"),
     "CV mətni": ("CV-ს ტექსტი", "CV text", "Текст CV"),
     "PDF kimi": ("PDF-ად", "As PDF", "В PDF"),
-    "Bu elan saytda müraciət tələb edir: CV-ni yükləyin və \"Elana keç\" basın.": ("ეს ვაკანსია საიტზე განაცხადს ითხოვს: ჩამოტვირთეთ CV და დააჭირეთ „განცხადებაზე გადასვლას“.", "This listing requires applying on the site: download the CV and press \"Go to listing\".", "Здесь нужно откликнуться на сайте: скачайте CV и нажмите «Перейти к объявлению»."),
+    "Bu elan saytda müraciət tələb edir: CV-ni yükləyin və \"Elana keç\" basın.": ("ეს ვაკანსია საიტზე განაცხადს ითხოვს: ჩამოტვირთეთ CV და დააჭირეთ „ვაკანსიაზე გადასვლას“.", "This listing requires applying on the site: download the CV and press \"Go to job\".", "Здесь нужно откликнуться на сайте: скачайте CV и нажмите «Перейти к вакансии»."),
     "Saytda müraciət etdim": ("საიტზე გავაგზავნე", "I applied on the site", "Я откликнулся на сайте"),
     "CV və məktubun dili": ("CV-სა და წერილის ენა", "Language of the CV and letter", "Язык CV и письма"),
     "Gürcü dilinə keçir": ("ქართულად გადათარგმნა", "Switch to Georgian", "Перевести на грузинский"),
@@ -4502,7 +4502,7 @@ HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
     "Saxla": ("შენახვა", "Keep", "Оставить"),
     "Saxlanan məlumat silinsin?": ("წაიშალოს შენახული მონაცემები?", "Delete the saved details?", "Удалить сохранённые данные?"),
     "Agent CV yaza bilməyəcək.": ("აგენტი CV-ს ვეღარ შექმნის.", "The agent won't be able to write CVs.", "Агент не сможет создавать CV."),
-    "Bəli, sil": ("დიახ, წაშალე", "Yes, delete", "Да, удалить"),
+    "Bəli, sil": ("დიახ, წაშლა", "Yes, delete", "Да, удалить"),
     "Saxlanan məlumat": ("შენახული მონაცემები", "Saved details", "Сохранённые данные"),
     "Dəyişikliyi saxla": ("ცვლილების შენახვა", "Save changes", "Сохранить изменения"),
     "Saxlanan məlumata bax": ("შენახული მონაცემების ნახვა", "View saved details", "Посмотреть сохранённые данные"),
@@ -4517,13 +4517,13 @@ HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
     "Qalanını agent edəcək: CV, məktub, ATS yoxlaması, ünvan": ("დანარჩენს აგენტი გააკეთებს: CV, წერილი, ATS შემოწმება, მისამართი", "The agent does the rest: CV, letter, ATS check, address", "Остальное сделает агент: CV, письмо, проверка ATS, адрес"),
     "Əvvəlcə məlumatlarınızı saxlayın.": ("ჯერ შეინახეთ თქვენი მონაცემები.", "Save your details first.", "Сначала сохраните свои данные."),
     "Agent işləyir.": ("აგენტი მუშაობს.", "The agent is working.", "Агент работает."),
-    "Hazır olanda Təsdiq bölməsində görünəcək.": ("მზადყოფნისას გამოჩნდება დადასტურების განყოფილებაში.", "It will appear in Approval when ready.", "Когда будет готово, появится в разделе «Подтверждение»."),
+    "Hazır olanda Təsdiq bölməsində görünəcək.": ("მზადყოფნისას გამოჩნდება დადასტურების განყოფილებაში.", "It will appear in Approvals when ready.", "Когда будет готово, появится в разделе «Подтверждение»."),
     "bu gün bitir": ("დღეს სრულდება", "ends today", "заканчивается сегодня"),
     "{1} gün qalıb": ("დარჩა {1} დღე", "{1} days left", "осталось дней: {1}"),
     "Təfərrüatlar növbəti yoxlamada əlavə olunacaq": ("დეტალები შემდეგ შემოწმებაზე დაემატება", "Details will be added at the next check", "Подробности появятся при следующей проверке"),
     "Təqvimə yaz": ("კალენდარში ჩაწერა", "Add to calendar", "В календарь"),
     "bölməsindədir": ("განყოფილებაშია", "section", "— здесь"),
-    "Əvvəlcə CV və müraciət bölməsində məlumatlarınızı saxlayın": ("ჯერ შეინახეთ მონაცემები განყოფილებაში „CV და განაცხადი“", "First save your details in the CV and application section", "Сначала сохраните данные в разделе «CV и отклик»"),
+    "Əvvəlcə CV və müraciət bölməsində məlumatlarınızı saxlayın": ("ჯერ შეინახეთ მონაცემები განყოფილებაში „CV და განაცხადი“", "First save your details in the CV and applications section", "Сначала сохраните данные в разделе «Резюме и отклики»"),
     "Agent CV hazırlayır": ("აგენტი ამზადებს CV-ს", "The agent is preparing a CV", "Агент готовит CV"),
     "Başqa sahə üçün jobs.ge-də kateqoriya seçib linki bura yapışdırın": ("სხვა სფეროსთვის აირჩიეთ კატეგორია jobs.ge-ზე და ბმული აქ ჩასვით", "For another field, choose a category on jobs.ge and paste the link here", "Для другой сферы выберите категорию на jobs.ge и вставьте ссылку сюда"),
     "Link jobs.ge saytından olmalıdır.": ("ბმული jobs.ge-დან უნდა იყოს.", "The link must be from jobs.ge.", "Ссылка должна быть с сайта jobs.ge."),
@@ -4532,7 +4532,7 @@ HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
     "Məlumatlarınızı saxlasanız, elanlara uyğunluq balı verəcək və CV də hazırlayacaq.": ("თუ მონაცემებს შეინახავთ, ვაკანსიებს შეაფასებს და CV-საც მოამზადებს.", "Save your details and it will score the listings and prepare CVs too.", "Сохраните данные, и агент оценит объявления и подготовит CV."),
     "Hələ uyğun elan yoxdur.": ("შესაფერისი ვაკანსია ჯერ არ არის.", "No matching listings yet.", "Подходящих объявлений пока нет."),
     "Axtarış hələ aparılmayıb.": ("ძიება ჯერ არ ჩატარებულა.", "No search has been run yet.", "Поиск ещё не проводился."),
-    "\"İndi axtar\" basın.": ("დააჭირეთ „ძებნას“.", "Press \"Search now\".", "Нажмите «Искать сейчас»."),
+    "\"İndi axtar\" basın.": ("დააჭირეთ „ახლავე ძებნა“-ს.", "Press \"Search now\".", "Нажмите «Искать сейчас»."),
     "Brauzerdə açılan pəncərədə icazə verin...": ("მიეცით ნებართვა ბრაუზერის გახსნილ ფანჯარაში...", "Allow access in the browser window that opened...", "Дайте разрешение в открывшемся окне браузера..."),
     "credentials.json faylı bu qovluqda yoxdur.": ("ამ საქაღალდეში credentials.json ფაილი არ არის.", "There is no credentials.json file in this folder.", "В этой папке нет файла credentials.json."),
     "Agent poçtu yoxlayandan sonra xülasə burada görünəcək.": ("შეჯამება აქ გამოჩნდება, როცა აგენტი ფოსტას შეამოწმებს.", "A summary will appear here after the agent checks the mail.", "Сводка появится здесь, когда агент проверит почту."),
@@ -4546,7 +4546,7 @@ HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
     "Təsdiqinizi gözləyir:": ("ელოდება თქვენს დადასტურებას:", "Waiting for your approval:", "Ждёт вашего подтверждения:"),
     "Açıq fayl:": ("ღია ფაილი:", "Open file:", "Открытый файл:"),
     "Məzmuna bax ({1} slayd)": ("შინაარსის ნახვა ({1} სლაიდი)", "View contents ({1} slides)", "Посмотреть содержание (слайдов: {1})"),
-    "Bu təqdimatın rəngi": ("ამ პრეზენტაციის ფერი", "Colour of this presentation", "Цвет этой презентации"),
+    "Bu təqdimatın rəngi": ("ამ პრეზენტაციის ფერი", "Color of this presentation", "Цвет этой презентации"),
     "Təsdiqlə və Word-də aç": ("დადასტურება და Word-ში გახსნა", "Approve and open in Word", "Подтвердить и открыть в Word"),
     "Təsdiqlə və Excel-də aç": ("დადასტურება და Excel-ში გახსნა", "Approve and open in Excel", "Подтвердить и открыть в Excel"),
     "Təsdiqlə və PowerPoint-də aç": ("დადასტურება და PowerPoint-ში გახსნა", "Approve and open in PowerPoint", "Подтвердить и открыть в PowerPoint"),
@@ -4599,7 +4599,7 @@ HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
     "Bu vəzifə ilə başla": ("ამ პოზიციით დაწყება", "Start with this position", "Начать с этой должности"),
     "Müsahibə:": ("გასაუბრება:", "Interview:", "Собеседование:"),
     "Müsahibə dili": ("გასაუბრების ენა", "Interview language", "Язык собеседования"),
-    "Birinci sualı ver": ("დასვი პირველი კითხვა", "Ask the first question", "Задать первый вопрос"),
+    "Birinci sualı ver": ("პირველი კითხვის დასმა", "Ask the first question", "Задать первый вопрос"),
     "Cavabınızı yazın": ("დაწერეთ პასუხი", "Type your answer", "Напишите ответ"),
     "Müsahibə aparan düşünür...": ("ინტერვიუერი ფიქრობს...", "The interviewer is thinking...", "Интервьюер думает..."),
     "Başqa iş seç": ("სხვა სამუშაოს არჩევა", "Choose another job", "Выбрать другую работу"),
@@ -4612,7 +4612,7 @@ HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
     "Həftədə neçə saat ayıra bilərsiniz?": ("კვირაში რამდენი საათი შეგიძლიათ დაუთმოთ?", "How many hours a week can you spare?", "Сколько часов в неделю вы можете уделять?"),
     "Plan hazırla": ("გეგმის მომზადება", "Prepare a plan", "Подготовить план"),
     "Plan hazırlanır...": ("გეგმა მზადდება...", "Preparing the plan...", "План готовится..."),
-    "Əvvəlcə İş elanları bölməsində axtarış aparılmalıdır.": ("ჯერ საჭიროა ძიება ვაკანსიების განყოფილებაში.", "Run a search in Job listings first.", "Сначала выполните поиск в разделе «Вакансии»."),
+    "Əvvəlcə İş elanları bölməsində axtarış aparılmalıdır.": ("ჯერ საჭიროა ძიება ვაკანსიების განყოფილებაში.", "Run a search in the Jobs section first.", "Сначала выполните поиск в разделе «Вакансии»."),
     "Planı Word kimi yüklə": ("გეგმის ჩამოტვირთვა Word-ად", "Download the plan as Word", "Скачать план в Word"),
     "Karyera köməkçisi": ("კარიერის ასისტენტი", "Career assistant", "Карьерный помощник"),
     "Şirkət arayışı": ("ცნობა კომპანიაზე", "Company brief", "Справка о компании"),
@@ -4712,7 +4712,7 @@ HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
     "Göndərildi.": ("გაიგზავნა.", "Sent.", "Отправлено."),
     "Telefonunuza baxın.": ("შეამოწმეთ ტელეფონი.", "Check your phone.", "Проверьте телефон."),
     "Gmail bildirişini söndür": ("Gmail შეტყობინების გამორთვა", "Turn off Gmail notifications", "Отключить уведомления Gmail"),
-    "Telefonda bildiriş çıxmasa, göndərən və alan üçün iki fərqli ünvan seçin: Gmail özünüzə yazdığınız məktub üçün səs verməyə bilər.": ("თუ ტელეფონზე შეტყობინება არ ჩანს, გამგზავნად და მიმღებად სხვადასხვა მისამართი აირჩიეთ: საკუთარ თავთან მიწერილზე Gmail შეიძლება არ გაჟღერდეს.", "If no notification shows on the phone, choose different sender and recipient addresses: Gmail may stay silent for mail you send to yourself.", "Если уведомление не появляется, выберите разные адреса отправителя и получателя: о письмах самому себе Gmail может не сигналить."),
+    "Telefonda bildiriş çıxmasa, göndərən və alan üçün iki fərqli ünvan seçin: Gmail özünüzə yazdığınız məktub üçün səs verməyə bilər.": ("თუ ტელეფონზე შეტყობინება არ ჩანს, გამგზავნად და მიმღებად სხვადასხვა მისამართი აირჩიეთ: საკუთარი თავისთვის გაგზავნილ წერილზე Gmail-მა შეიძლება ხმა არ გამოსცეს.", "If no notification shows on the phone, choose different sender and recipient addresses: Gmail may stay silent for mail you send to yourself.", "Если уведомление не появляется, выберите разные адреса отправителя и получателя: о письмах самому себе Gmail может не сигналить."),
     "Gecə {1}:{2}-{3}:{4} arası bildirişlər səhərə saxlanır.": ("ღამის {1}:{2}-{3}:{4} შეტყობინებები დილამდე ინახება.", "Notifications between {1}:{2} and {3}:{4} are held until morning.", "Уведомления с {1}:{2} до {3}:{4} откладываются до утра."),
     "WhatsApp bildirişi (CallMeBot-da yer olanda)": ("WhatsApp შეტყობინება (როცა CallMeBot-ში ადგილი იქნება)", "WhatsApp notifications (when CallMeBot has room)", "Уведомления WhatsApp (когда в CallMeBot есть место)"),
     "CallMeBot səhifəsini": ("CallMeBot-ის გვერდი", "the CallMeBot page", "страницу CallMeBot"),
@@ -4733,7 +4733,7 @@ HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
     "Uyğun elan çatmasa, agent az göndərir.": ("თუ შესაფერისი არ იქნება საკმარისი, აგენტი ნაკლებს გააგზავნის.", "If there are not enough matches, the agent sends fewer.", "Если подходящих мало, агент отправит меньше."),
     "Panelin görünüşü": ("პანელის იერსახე", "Panel appearance", "Внешний вид панели"),
     "Dizayn": ("დიზაინი", "Design", "Дизайн"),
-    "Rəng": ("ფერი", "Colour", "Цвет"),
+    "Rəng": ("ფერი", "Color", "Цвет"),
     "CV görünüşü": ("CV-ს იერსახე", "CV appearance", "Внешний вид CV"),
     "Şablon": ("შაბლონი", "Template", "Шаблон"),
     "İşəgötürənə hansı fayl getsin?": ("რომელი ფაილი გაეგზავნოს დამსაქმებელს?", "Which file should the employer get?", "Какой файл отправлять работодателю?"),
@@ -4760,7 +4760,7 @@ HAZIR_TERCUME = {   # metn: (gurcu, ingilis, rus)
     "qərar gözləyir": ("გადაწყვეტილება ელოდება", "decisions waiting", "ждут решения"),
     "Heç nə lazım deyil": ("არაფერია საჭირო", "Nothing needed", "Ничего не нужно"),
     "Ən azı bir sahə seçin.": ("აირჩიეთ მინიმუმ ერთი სფერო.", "Choose at least one field.", "Выберите хотя бы одну сферу."),
-    "Bunu göndərmə": ("ეს არ გაგზავნო", "Don't send this", "Не отправлять это"),
+    "Bunu göndərmə": ("არ გაიგზავნოს", "Don't send this", "Не отправлять это"),
     "Agentlər dayandırılıb.": ("აგენტები შეჩერებულია.", "Agents are paused.", "Агенты остановлены."),
     "Davam etmək üçün düyməni açın.": ("გასაგრძელებლად ჩართეთ ღილაკი.", "Turn the switch on to continue.", "Чтобы продолжить, включите переключатель."),
     "Növbəti göndəriş:": ("შემდეგი გაგზავნა:", "Next sending:", "Следующая отправка:"),
@@ -4914,7 +4914,7 @@ const QELIB = Object.entries(__QELIB__).sort((a, b) => b[0].length - a[0].length
 const SIRA = {ka:0, en:1, ru:2}, ADLAR = {en:'English', az:'Azərbaycanca', ka:'ქართული', ru:'Русский'};
 const KENAR = '[data-testid="stHeader"],script,style,textarea,input,code,pre,svg,[role="img"],[data-testid="stIconMaterial"],[contenteditable],[data-tercume="yox"]';
 const q = window.__tercume ??= {dil:'az', luget:{}, gozleyen:new Map(), dugun:new Map(), atr:new Map()};
-try { q.dil = '__ESAS__' === 'en' ? 'en' : localStorage.getItem('panel_dil') || '__ESAS__'; } catch {}
+try { q.dil = '__ESAS__' === 'demo' ? 'en' : localStorage.getItem('panel_dil2') || 'en'; } catch {}
 
 const acar = m => { const s = []; return [m.trim().replace(/\s+/g, ' ').replace(/\d+/g, x => `{${s.push(x)}}`), s]; };
 const lazim = m => Object.hasOwn(HAZIR, acar(m)[0]) || (/\p{L}{2,}/u.test(m) && !/^\s*(IT|CV|Gmail|LinkedIn|apikey|Microsoft 365|[a-z]+(_[a-z0-9]+)+|[•\s,A-Z]+)\s*$/.test(m) && !/^(https?:\S+|\S+@\S+)$/.test(m.trim()));
@@ -5011,7 +5011,7 @@ export default function({data, parentElement, setTriggerValue}) {
     for (const [d, ad] of Object.entries(ADLAR)) {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = ad; b.lang = d; b.dataset.d = d; b.setAttribute('role', 'menuitemradio');
-      b.onclick = () => { q.dil = d; q.gozleyen.clear(); try { localStorage.setItem('panel_dil', d); } catch {}
+      b.onclick = () => { q.dil = d; q.gozleyen.clear(); try { localStorage.setItem('panel_dil2', d); } catch {}
         menyu.hidePopover(); q.yenile(); ac.focus(); };
       menyu.append(b);
     }
@@ -5123,7 +5123,7 @@ def dil_duymeleri():
     s = st.session_state.setdefault("dil_cavabi", {})
     komponent = st.components.v2.component(
         "dil_duymeleri", html=DIL_HTML, css=rengle(DIL_CSS, dizayn(isci_al() if os.environ.get("ANTHROPIC_API_KEY") else None)[1]),
-        js=DIL_JS.replace("__ESAS__", "en" if DEMO else "az").replace("__HAZIR__", json.dumps(HAZIR_TERCUME, ensure_ascii=False)).replace(
+        js=DIL_JS.replace("__ESAS__", "demo" if DEMO else "panel").replace("__HAZIR__", json.dumps(HAZIR_TERCUME, ensure_ascii=False)).replace(
             "__QELIB__", json.dumps(QELIBLER, ensure_ascii=False)))
     istek = komponent(key="diller", data=s or {"hamisi": tercumeci_al().yaddas}, on_istek_change=lambda: None).istek
     if istek and istek["id"] != s.get("id") and istek["dil"] in TERCUME_DILLERI:
@@ -5541,7 +5541,7 @@ if not GORUNUS.exists():
 
 
 # ---------- Panel ----------
-st.set_page_config(page_title="My agents" if DEMO else "Mənim agentlərim", layout="wide")
+st.set_page_config(page_title="My agents", layout="wide")
 gorunus, donme = dizayn(isci_al() if os.environ.get("ANTHROPIC_API_KEY") else None)
 fon, siqnallar = neyron_fon(donme)
 st.markdown(f"<style>{rengle(CSS, donme).replace('__FON__', fon)}{SEHER_CSS + EKRAN_CSS if gorunus == DIZAYNLAR[0] else ''}</style>", unsafe_allow_html=True)
