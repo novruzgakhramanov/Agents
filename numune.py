@@ -74,8 +74,9 @@ def hazirla():
         is_("d5", "IT dəstək mütəxəssisi", "North IT", "gonderildi")]
     gonderilen = [{"id": i["id"], "vaxt": i["gonderme"], "gun": time.strftime("%Y-%m-%d", time.localtime(i["gonderme"])), "sirket": i["sirket"],
                    "vezife": i["basliq"].split(",")[0], "kime": i["kime"], "link": ""} for i in reversed(isler) if i["merhele"]]
-    gonderilen = [{"id": f"k{n}", "vaxt": t - g * 86400, "gun": (indi - timedelta(days=g)).strftime("%Y-%m-%d"), "sirket": f"Demo {n}",
-                   "vezife": "Veb proqramçı", "kime": f"hr@demo{n}.example", "link": ""} for n, g in enumerate((6, 5, 5, 4, 3, 3, 2, 2, 2), 1)] + gonderilen
+    gonderilen = [{"id": f"k{n}", "vaxt": t - g * 86400, "gun": (indi - timedelta(days=g)).strftime("%Y-%m-%d"), "sirket": sirket_adi,
+                   "vezife": "Veb proqramçı", "kime": f"hr@demo{n}.example", "link": ""} for n, (g, sirket_adi) in enumerate(zip((6, 5, 5, 4, 3, 3, 2, 2, 2), ("Green Code", "Alpha Desk", "Code Harbor", "Nova Apps",
+                  "Sky Logic", "Bright Systems", "Orbit Soft", "Delta Web", "Quick Stack")), 1)] + gonderilen
     elanlar = [{"id": str(900000 + n), "basliq": a, "basliq_az": a, "sirket": c, "yer": [y], "bal": b, "email": "", "metn": "", "deqiq": True,
                 "sebeb": "Python və React təcrübəniz əsas tələblərə uyğundur", "catmayan": "Docker təcrübəsi",
                 "son_tarix": (indi + timedelta(days=g)).strftime("%Y-%m-%d")}
