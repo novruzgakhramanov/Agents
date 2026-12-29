@@ -2536,7 +2536,7 @@ def duz_metn(s):
     return re.sub(r"([\\`*_\[\]<>#$~|:])", r"\\\1", s)
 
 
-@st.fragment(run_every=2)
+@st.fragment(run_every=3)
 def veziyyet_zolagi(isci, gorunen):
     if isci.versiya != gorunen:
         st.rerun(scope="app")
@@ -4895,7 +4895,6 @@ button { font:inherit; font-weight:600; cursor:pointer; color:#e9f3f1; border-ra
 .ac:hover,.ac[aria-expanded=true] { background:#1b4a48; border-color:#6ff0d2; }
 .ac svg:first-child { color:#6ff0d2; }
 .ox { transition:transform .15s; } .ac[aria-expanded=true] .ox { transform:rotate(180deg); }
-.isde .ac svg:first-child { animation:yan .8s ease-in-out infinite alternate; }
 @keyframes yan { to { opacity:.3; } }
 .menyu { position:fixed; inset:auto; margin:0; padding:6px; min-width:190px; background:#0d1b1f; color:#e9f3f1;
   border:1px solid rgba(126,216,198,.3); border-radius:14px; box-shadow:0 16px 40px rgba(0,0,0,.5); }
@@ -5158,7 +5157,7 @@ def alt_menyu(ana):
         return st.tabs(list(ALT_BOLMELER[ana].values()), key=f"alt_sec_{ana}", on_change="rerun")
 
 
-@st.fragment(run_every=2)
+@st.fragment(run_every=4)
 def agent_xeritesi(isci):
     """CV-nin yolu: elan -> agentler -> sirketler -> cavab -> istifadeci. Isleyen hisse isiqlanir."""
     sayt, poct, x = isci.veziyyetler.get("sayt", ""), isci.veziyyetler.get("poct", ""), isci.xetalar
@@ -5294,7 +5293,7 @@ def bugun_duymeleri(isci, yolda, a, b):
         st.rerun()
 
 
-@st.fragment(run_every=3)
+@st.fragment(run_every=12)
 def seher_sehnesi(isci):
     """Arxa fonda gece Tbilisi: CV gonderilen sirketler yanan binalardir, ay ise agentdir."""
     isci = isci_al() if DEMO else isci
@@ -5540,11 +5539,17 @@ if not GORUNUS.exists():
                        encoding="utf-8")
 
 
+# Yenilenme gorunmesin: elementler solmur, yuxarida "isleyir" isaresi cixmir
+SAKIT_CSS = """
+[data-stale="true"] { opacity:1 !important; transition:none !important; }
+[data-testid="stStatusWidget"] { display:none !important; }
+"""
+
 # ---------- Panel ----------
 st.set_page_config(page_title="My agents", layout="wide")
 gorunus, donme = dizayn(isci_al() if os.environ.get("ANTHROPIC_API_KEY") else None)
 fon, siqnallar = neyron_fon(donme)
-st.markdown(f"<style>{rengle(CSS, donme).replace('__FON__', fon)}{SEHER_CSS + EKRAN_CSS if gorunus == DIZAYNLAR[0] else ''}</style>", unsafe_allow_html=True)
+st.markdown(f"<style>{rengle(CSS, donme).replace('__FON__', fon)}{SEHER_CSS + EKRAN_CSS if gorunus == DIZAYNLAR[0] else ''}{SAKIT_CSS}</style>", unsafe_allow_html=True)
 if gorunus == DIZAYNLAR[0] and os.environ.get("ANTHROPIC_API_KEY"):
     seher_sehnesi(isci_al())
 bas_sol, bas_sag = st.columns([3, 1.3], vertical_alignment="top")
