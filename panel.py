@@ -259,7 +259,7 @@ function havani_al() {
     .catch(() => { Q.havaT = Date.now() - 25 * 6e4; });   // alinmasa, 5 deqiqeden sonra yeniden
 }
 function qur() {   // sabit hisse bir defe cekilir
-  const W = Q.W = innerWidth, H = Q.H = innerHeight, R = Math.min(devicePixelRatio || 1, 2), tel = W <= 640, yan = H <= 500 && W <= 1000 && W > H,
+  const W = Q.W = innerWidth, H = Q.H = innerHeight, R = Math.min(devicePixelRatio || 1, W <= 640 ? 1.6 : 1), tel = W <= 640, yan = H <= 500 && W <= 1000 && W > H,
     plan = !tel && !yan && W <= 1180, mob = tel;
   Q.R = R; Q.mob = mob; Q.tel = tel; Q.yan = yan; Q.plan = plan;
   const h = Q.h = hal_(), P = Q.P = palitra(h.alt, h.bulud), qar = h.ad === 'qar';
@@ -416,7 +416,7 @@ function cek(z) {
 function dovr(z) {
   if (!Q.k?.isConnected) { Q.gedir = false; return; }
   requestAnimationFrame(dovr);
-  if (document.hidden || z - (Q.son || 0) < 32 || (Q.solgun > .97 && Q.cekilib)) return;   // saniyede ~30 kadr; gorunmeyende dayanir
+  if (document.hidden || z - (Q.son || 0) < 55 || (Q.solgun > .97 && Q.cekilib)) return;   // saniyede ~18 kadr; gorunmeyende dayanir
   Q.son = z; cek(sakit.matches ? Q.t0 + 700 : z); Q.cekilib = true;
 }
 const sakit = matchMedia('(prefers-reduced-motion:reduce)');
@@ -2503,9 +2503,9 @@ def tesdiq_karti(isci, i):
                 st.rerun()
         c, d = st.columns(2, vertical_alignment="center")
         if i["cv"]:
-            c.download_button("CV-ni yüklə", cv_docx(yeni["cv"], isci.yaddas["cv_uslub"]), file_name="CV.docx", key=f"dl_{k}")
+            c.download_button("CV-ni yüklə", lambda m=yeni["cv"], u=isci.yaddas["cv_uslub"]: cv_docx(m, u), file_name="CV.docx", key=f"dl_{k}", on_click="ignore")
             if pdf_var():
-                c.download_button("PDF kimi", cv_pdf(yeni["cv"], isci.yaddas["cv_uslub"]), file_name="CV.pdf", key=f"pdf_{k}")
+                c.download_button("PDF kimi", lambda m=yeni["cv"], u=isci.yaddas["cv_uslub"]: cv_pdf(m, u), file_name="CV.pdf", key=f"pdf_{k}", on_click="ignore")
         if i["link"]:
             d.link_button("Elana keç", i["link"])
         if i["nov"] == "muraciet" and not yeni["kime"]:
@@ -3799,7 +3799,7 @@ def bacariq_plani(isci):
         st.caption("Əvvəlcə İş elanları bölməsində axtarış aparılmalıdır.")
     if isci.yaddas.get("plan"):
         st.markdown(isci.yaddas["plan"])
-        st.download_button("Planı Word kimi yüklə", cv_docx(isci.yaddas["plan"]), file_name="Oyrenme plani.docx")
+        st.download_button("Planı Word kimi yüklə", lambda m=isci.yaddas["plan"]: cv_docx(m), file_name="Oyrenme plani.docx", on_click="ignore")
 
 
 def karyera_bolmesi(isci):
@@ -4228,7 +4228,7 @@ def ayarlar_bolmesi(isci):
         elif st.button("Nümunəyə bax"):
             st.session_state["cv_numune"] = isci.yaddas["cv_uslub"]
         if st.session_state.get("cv_numune") and pdf_var():
-            st.download_button("Nümunəni PDF kimi yüklə", cv_pdf(CV_NUMUNE, isci.yaddas["cv_uslub"]), file_name="CV numune.pdf")
+            st.download_button("Nümunəni PDF kimi yüklə", lambda u=isci.yaddas["cv_uslub"]: cv_pdf(CV_NUMUNE, u), file_name="CV numune.pdf", on_click="ignore")
     with lovhe("a_xerc"):
         st.markdown("#### Claude xərci (təxmini)")
         x = json.loads(oxu(XERC) or "{}")
@@ -5036,8 +5036,8 @@ export default function({data, parentElement, setTriggerValue}) {
   // Hazir olmayanlari serverden isteyir; cavab gelene qeder araliqla tekrar sorusur
   function sorus() {
     const t = Date.now(), s = [];
-    if (q.dil !== 'az') for (const [a, g] of q.gozleyen) if (t - g.son > Math.min(20000, 1400 * 1.2 ** g.cehd)) { s.push(a); if (s.length >= 120) break; }
-    qutu.classList.toggle('isde', q.dil !== 'az' && [...q.gozleyen.values()].some(g => g.cehd < 25));
+    if (q.dil !== 'az') for (const [a, g] of q.gozleyen) if (g.cehd < 7 && t - g.son > 1500 * 2 ** g.cehd) { s.push(a); if (s.length >= 120) break; }
+    qutu.classList.toggle('isde', q.dil !== 'az' && [...q.gozleyen.values()].some(g => g.cehd < 4));
     if (!s.length) return;
     s.forEach(a => { const g = q.gozleyen.get(a); g.cehd++; g.son = t; });
     q.gonder('istek', {dil:q.dil, metnler:s, id:t});
@@ -5580,37 +5580,56 @@ if gozleyen_say:  # menyuda say nisani
     st.markdown(f"""<style>[data-testid="stTabs"] [role="tab"]:nth-of-type(2)::after {{ content:"{gozleyen_say}";
       margin-left:auto; background:var(--isti); color:#2b1505; font-weight:700; font-size:.85rem; border-radius:9px;
       padding:1px 8px; }}</style>""", unsafe_allow_html=True)
+for _acar in list(st.session_state):
+    if re.fullmatch(r"alt_sec_\w+|(kime|movzu|metn|cv)_.+_\d+|mel_\d+", str(_acar)):
+        st.session_state[_acar] = st.session_state[_acar]
 ana_tab, isler_tab, senedler_tab, poct_tab, fayllar_tab, ayar_tab = st.tabs(
     list(BOLMELER.values()), key="bolme", on_change="rerun")
-with ana_tab:
-    ana_sehife(isci)
-with isler_tab:
-    tesdiq_tab, is_tab, yol_tab = alt_menyu("isler")
-    with tesdiq_tab:
-        tesdiq_bolmesi(isci)
-    with is_tab:
-        vakansiya_bolmesi(isci)
-    with yol_tab:
-        yol_bolmesi(isci)
-with senedler_tab:
-    cv_tab, karyera_tab = alt_menyu("senedler")
-    with cv_tab:
-        cv_bolmesi(isci)
-    with karyera_tab, lovhe("karyera"):
-        karyera_bolmesi(isci)
-with poct_tab:
-    gmail_tab, linkedin_tab = alt_menyu("poct")
-    with gmail_tab, lovhe("gmail"):
-        gmail_bolmesi(isci)
-    with linkedin_tab, lovhe("linkedin"):
-        linkedin_bolmesi(isci)
-with fayllar_tab:
-    ofis_tab, kod_tab = alt_menyu("fayllar")
-    with ofis_tab, lovhe("ofis"):
-        ofis_bolmesi()
-    with kod_tab, lovhe("kod"):
-        kod_bolmesi()
-with ayar_tab:
-    ayarlar_bolmesi(isci)
+# Yalniz acilmis bolme qurulur: qalanlari basanda hazirlanir (panel qat-qat suretli olur)
+if ana_tab.open:
+    with ana_tab:
+        ana_sehife(isci)
+if isler_tab.open:
+    with isler_tab:
+        tesdiq_tab, is_tab, yol_tab = alt_menyu("isler")
+        if tesdiq_tab.open:
+            with tesdiq_tab:
+                tesdiq_bolmesi(isci)
+        if is_tab.open:
+            with is_tab:
+                vakansiya_bolmesi(isci)
+        if yol_tab.open:
+            with yol_tab:
+                yol_bolmesi(isci)
+if senedler_tab.open:
+    with senedler_tab:
+        cv_tab, karyera_tab = alt_menyu("senedler")
+        if cv_tab.open:
+            with cv_tab:
+                cv_bolmesi(isci)
+        if karyera_tab.open:
+            with karyera_tab, lovhe("karyera"):
+                karyera_bolmesi(isci)
+if poct_tab.open:
+    with poct_tab:
+        gmail_tab, linkedin_tab = alt_menyu("poct")
+        if gmail_tab.open:
+            with gmail_tab, lovhe("gmail"):
+                gmail_bolmesi(isci)
+        if linkedin_tab.open:
+            with linkedin_tab, lovhe("linkedin"):
+                linkedin_bolmesi(isci)
+if fayllar_tab.open:
+    with fayllar_tab:
+        ofis_tab, kod_tab = alt_menyu("fayllar")
+        if ofis_tab.open:
+            with ofis_tab, lovhe("ofis"):
+                ofis_bolmesi()
+        if kod_tab.open:
+            with kod_tab, lovhe("kod"):
+                kod_bolmesi()
+if ayar_tab.open:
+    with ayar_tab:
+        ayarlar_bolmesi(isci)
 if st.session_state.get("sirket_ac"):
     sirket_penceresi(isci, st.session_state["sirket_ac"])
